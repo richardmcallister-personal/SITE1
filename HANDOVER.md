@@ -177,6 +177,8 @@ the live Worker). See `git log` for the latest commit on each branch.
 - 27 Nov (live): four photos on United 2-1 Brentford, 27 Apr 2026 (id 1379305). The
   scoreboard shot is cropped to keep fans' faces out. Contact sheets of all 78 photos from that night are in
   Pictures/Claude outputs/match-photo-review (sheet_Brentford_2026_1/2); alternates he may swap in: nos. 40, 62, 68.
+- 2 Dec (live): four photos on Copenhagen 4-3 United, 8 Nov 2023 (id 1126203), taken through the net behind the
+  goal at Parken. Contact sheet of all 33 from that night: Pictures/Claude outputs/match-photo-review/sheet_FCK_2023.jpg.
 
 ## Next task
 

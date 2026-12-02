@@ -53,6 +53,32 @@
     "h": 1200,
     "cap": "Full time: Manchester United 2, Brentford 1"
    }
+  ],
+  "1126203": [
+   {
+    "f": "copenhagen-2023-tifo",
+    "w": 900,
+    "h": 1200,
+    "cap": "The home end's display before kick-off"
+   },
+   {
+    "f": "copenhagen-2023-scoreboard",
+    "w": 900,
+    "h": 1200,
+    "cap": "The scoreboard after Højlund's early goal"
+   },
+   {
+    "f": "copenhagen-2023-no-11",
+    "w": 900,
+    "h": 1200,
+    "cap": "Rasmus Højlund, who scored twice"
+   },
+   {
+    "f": "copenhagen-2023-full-time",
+    "w": 900,
+    "h": 1200,
+    "cap": "United players after the final whistle"
+   }
   ]
  },
  "timeline": {
