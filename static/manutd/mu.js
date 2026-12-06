@@ -55,7 +55,8 @@ window.MU=(function(){
     // sticky masthead: the red header and section bar travel together; --mast tells sticky tabs and anchors how tall it is
     (function(){var h=document.querySelector("header.mu"), n=document.querySelector("nav.munav"); if(!h||h.parentNode.classList.contains("mast"))return;
       var m=document.createElement("div"); m.className="mast"; h.parentNode.insertBefore(m,h); m.appendChild(h); if(n)m.appendChild(n);
-      function set(){document.documentElement.style.setProperty("--mast",m.offsetHeight+"px")} set(); if(window.ResizeObserver)new ResizeObserver(set).observe(m)})();
+      // 0 when the masthead isn't pinned (short screens, see mu.css), so sticky pills and anchors don't leave a gap for it
+      function set(){document.documentElement.style.setProperty("--mast",(getComputedStyle(m).position==="sticky"?m.offsetHeight:0)+"px")} set(); if(window.ResizeObserver)new ResizeObserver(set).observe(m); window.addEventListener("resize",set,{passive:true})})();
     var old=document.querySelector("nav.mutabs"); if(old)old.remove();
     var t=document.createElement("nav"); t.className="mutabs"; t.setAttribute("aria-label","Sections");
     t.innerHTML=TABS.map(function(x){return '<a href="'+x[0]+'"'+(x[3].indexOf(active)>=0?' aria-current="page"':'')+'><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+x[2]+'</svg>'+x[1]+'</a>'}).join("");
@@ -197,13 +198,19 @@ window.MU=(function(){
     function mark(){var y=window.scrollY+90, on=0, best=-Infinity; secs.forEach(function(s,i){if(!s||s.offsetParent===null)return; var t=s.getBoundingClientRect().top+window.scrollY; if(t<=y&&t>best){best=t;on=i}}); links.forEach(function(a,i){a.classList.toggle("on",i===on)})}
     window.addEventListener("scroll",mark,{passive:true}); mark()}
   function tabs(el,items,def,opt){var always=!!(opt&&opt.always), phone=function(){return always||window.matchMedia("(max-width:640px)").matches}, wrap=el.parentNode, key="tab:"+location.pathname+(always?":v2":"");
-    el.innerHTML=items.map(function(i){return '<a href="#'+i.id+'" data-t="'+i.id+'"'+(always?' role="tab"':'')+'>'+(i.icon||"")+esc(i.label)+'</a>'}).join(""); wrap.classList.add("tabbed"); if(always){wrap.classList.add("always"); el.setAttribute("role","tablist")}
-    function show(id,push){items.forEach(function(i){var s=document.querySelector('[data-tab="'+i.id+'"]'); if(s)s.classList.toggle("on",i.id===id)}); [].slice.call(el.querySelectorAll("a")).forEach(function(a){var on=a.getAttribute("data-t")===id; a.classList.toggle("on",on); if(always)a.setAttribute("aria-selected",on)}); if(always)document.dispatchEvent(new CustomEvent("mu:tab",{detail:id})); try{localStorage.setItem(key,id)}catch(e){} if(push)history.replaceState(null,"","#"+id)}
+    var tabHtml=items.map(function(i){return '<a href="#'+i.id+'" data-t="'+i.id+'"'+(always?' role="tab"':'')+'>'+(i.icon||"")+esc(i.label)+'</a>'}).join(""), cur=null;
+    el.innerHTML=tabHtml; wrap.classList.add("tabbed"); if(always){wrap.classList.add("always"); el.setAttribute("role","tablist")}
+    function show(id,push){cur=id; items.forEach(function(i){var s=document.querySelector('[data-tab="'+i.id+'"]'); if(s)s.classList.toggle("on",i.id===id)}); [].slice.call(el.querySelectorAll("a")).forEach(function(a){var on=a.getAttribute("data-t")===id; a.classList.toggle("on",on); if(always)a.setAttribute("aria-selected",on)}); if(always)document.dispatchEvent(new CustomEvent("mu:tab",{detail:id})); try{localStorage.setItem(key,id)}catch(e){} if(push)history.replaceState(null,"","#"+id)}
     var start=(location.hash||"").slice(1); if(!items.some(function(i){return i.id===start})){try{start=localStorage.getItem(key)}catch(e){} if(!items.some(function(i){return i.id===start}))start=def||items[0].id}
     show(start,false);
     el.addEventListener("click",function(ev){var a=ev.target.closest("a"); if(!a)return; var id=a.getAttribute("data-t"); if(phone()){ev.preventDefault(); show(id,true); window.scrollTo({top:0,behavior:"smooth"})} else show(id,false)});
     window.addEventListener("hashchange",function(){var id=location.hash.slice(1); if(items.some(function(i){return i.id===id}))show(id,false)});
-    if(!phone())pills(el,items); return {show:show}}
+    if(!phone())pills(el,items);
+    // The width can change without a reload (a foldable opened or closed, a window resized, Split View): rebuild the
+    // control for the new width — tabs at phone width, jump links above it — keeping the section that was showing.
+    if(!always&&window.matchMedia){var mq=window.matchMedia("(max-width:640px)"), re=function(){if(mq.matches){el.innerHTML=tabHtml; el.hidden=false; show(cur||start,false)} else pills(el,items)};
+      if(mq.addEventListener)mq.addEventListener("change",re); else if(mq.addListener)mq.addListener(re)}
+    return {show:show}}
   // Team news from the injuries feed, reconciled. The feed lists a player once per fixture he was flagged for and the order is
   // not by date, so the newest flag per player wins; a player who then started or came on in a match played on or after his
   // flag is "back" (with the minute), not injured. Returns {list, out, doubts, back, asOf, fetched}.

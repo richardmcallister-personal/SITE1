@@ -456,3 +456,10 @@ mark{background:#fff0a8;color:#151515}
 .form b.W,.report .rs.W{background:var(--win-bg)}
 footer.mu .themesw button,footer.mu.big .themesw button{min-height:28px;min-width:44px}
 footer.mu.big{display:block}
+
+/* Adaptive layout (foldables, phones sideways, Split View): driven by available space, never by device.
+   Short screens (under 520 high): the masthead scrolls away instead of covering a third of the view. */
+@media (max-height:520px){.mast{position:static}}
+/* The Ask button keeps clear of the safe areas on each side separately (they are not symmetric in landscape). */
+.askfab{right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+@media (max-width:640px){.askfab{right:max(12px,env(safe-area-inset-right,0px));bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
