@@ -1,4 +1,4 @@
-# manutd.wiki — handover for a new chat (6 Nov 2026)
+# manutd.wiki — handover for a new chat (updated 14 Dec 2026)
 
 Paste this as the first message of a new conversation, with the GitHub repo
 `richardmcallister-personal/SITE1` attached. Read `CLAUDE.md` in the repo first; it
@@ -179,6 +179,16 @@ the live Worker). See `git log` for the latest commit on each branch.
   Pictures/Claude outputs/match-photo-review (sheet_Brentford_2026_1/2); alternates he may swap in: nos. 40, 62, 68.
 - 2 Dec (live): four photos on Copenhagen 4-3 United, 8 Nov 2023 (id 1126203), taken through the net behind the
   goal at Parken. Contact sheet of all 33 from that night: Pictures/Claude outputs/match-photo-review/sheet_FCK_2023.jpg.
+- 14 Dec (live): adaptive layout for foldables and tablets (iPhone Duo pass), no device-specific breakpoint. Hub is two
+  columns at 641–899 wide (Duo open upright, iPad mini/iPad portrait); `@media (max-height:520px)` makes the masthead
+  scroll away on short screens and the `--mast` setter publishes 0 then; `MU.tabs` rebuilds when the width crosses 640
+  and keeps the open section; Ask button clears safe-area insets. 375/402/440/1024/1440 unchanged. Not verified on a real
+  Duo or its Safari viewport; fold segments not handled (Safari has no Viewport Segments API).
+- 14 Dec (live): pages resumed from the background (Home Screen app, Safari back/forward cache, a Chrome tab left open)
+  showed the result from when they were opened — the hub said Leipzig the morning after Palace. mu.js now drops the
+  `mu:/api/` sessionStorage answers and reloads when a page comes back after 10+ minutes hidden; `/ask/` is excluded.
+- The weekly data refresh task runs Tuesdays 05.31 Stockholm, so archive pages (clubs, players, comebacks) lag a
+  weekend game until then; live pages (hub, season, match) are current from the feed.
 
 ## Next task
 
@@ -195,6 +205,8 @@ Pick from the open items below.
 - Server-render the hub's match card in the Worker (homepage mobile LCP 3.9 s is the
   last red Lighthouse number).
 - Release-check skill (`/manutd-release`).
+- `/api/status` is public and returns the API-Football account (owner's name, email, request count). Raised 14 Dec,
+  awaiting Richard: block it in the Worker (or return only plan + request count).
 - Four archive matches still without scorers (1935 Bradford, 1954 Burnley, 1969
   Birmingham, 1986 West Ham) — labelled on player pages; need a non-Wikipedia source.
 - iOS 26 draws a glass scrim under the status bar in the Home Screen app; status-bar
