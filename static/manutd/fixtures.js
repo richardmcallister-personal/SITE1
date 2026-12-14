@@ -1,5 +1,5 @@
 // Single fixture source for every page (hub, season, trips, squad, match).
-// Dates/times from the club's official fixtures page, checked 1 Dec 2026, stored as UTC.
+// Dates/times from the club's official fixtures page, checked 8 Dec 2026, stored as UTC.
 // conf:true  = kick-off confirmed (Premier League TV picks announced, or a UEFA date).
 // conf:false = provisional: the original Premier League slot, which may move once that month's TV picks are announced
 //              (January picks are normally announced mid-November, and so on month by month).
@@ -164,6 +164,15 @@ window.MU_FIXTURES=[
 "home": true,
 "venue": "Old Trafford",
 "conf": true
+},
+{
+"opp": "Chelsea",
+"comp": "FA Cup",
+"ko": "2027-01-09T15:00:00Z",
+"home": false,
+"venue": "Stamford Bridge",
+"col": "#034694",
+"conf": false
 },
 {
 "opp": "Aston Villa",
