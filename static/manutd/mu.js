@@ -104,6 +104,13 @@ window.MU=(function(){
     document.addEventListener("click",function(ev){if(!form.contains(ev.target))box.hidden=true});
     document.addEventListener("keydown",function(ev){if(ev.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ev.preventDefault(); inp.focus()}});
   }
+  // A Home Screen app (and Safari's back/forward cache) resumes the page exactly as it was, so a hub opened before a match
+  // still shows the old result days later. Coming back after 10+ minutes away: drop the cached API answers and reload.
+  (function(){var hid=0, T=6e5; function fresh(){try{Object.keys(sessionStorage).forEach(function(k){if(k.indexOf("mu:/api/")===0)sessionStorage.removeItem(k)})}catch(e){} location.reload()}
+    if(/^\/(manutd\/)?ask\//.test(location.pathname))return;   // keep a typed question and its answer
+    document.addEventListener("visibilitychange",function(){if(document.hidden)hid=Date.now(); else if(hid&&Date.now()-hid>T)fresh()});
+    window.addEventListener("pageshow",function(e){if(e.persisted&&hid&&Date.now()-hid>T)fresh()});
+    window.addEventListener("pagehide",function(){hid=Date.now()})})();
   // GET /api/<name>?..., cached in sessionStorage for 30 min so page hops don't re-hit the Worker.
   function api(name,params){
     params=Object.assign({},params||{},{v:"3"});   // bumps the URL so browsers drop copies cached by earlier Worker builds
