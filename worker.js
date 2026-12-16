@@ -22,7 +22,6 @@ function season(now = new Date()) {
 
 // name -> { path(url), ttl seconds }
 const ROUTES = {
-  "/api/status":        { ttl: 300,   path: () => `/status` },
   "/api/standings":     { ttl: 1800,  path: () => `/standings?league=${LEAGUES.pl}&season=${season()}` },
   "/api/ucl":           { ttl: 1800,  path: () => `/standings?league=${LEAGUES.ucl}&season=${season()}` },
   "/api/fixtures":      { ttl: 1800,  path: () => `/fixtures?team=${TEAM}&season=${season()}` },
