@@ -1,4 +1,4 @@
-# manutd.wiki — handover for a new chat (updated 14 Dec 2026)
+# manutd.wiki — handover for a new chat (updated 17 Dec 2026)
 
 Paste this as the first message of a new conversation, with the GitHub repo
 `richardmcallister-personal/SITE1` attached. Read `CLAUDE.md` in the repo first; it
@@ -187,6 +187,14 @@ the live Worker). See `git log` for the latest commit on each branch.
 - 14 Dec (live): pages resumed from the background (Home Screen app, Safari back/forward cache, a Chrome tab left open)
   showed the result from when they were opened — the hub said Leipzig the morning after Palace. mu.js now drops the
   `mu:/api/` sessionStorage answers and reloads when a page comes back after 10+ minutes hidden; `/ask/` is excluded.
+- 16 Dec (live): `/api/status` route removed from the Worker (it exposed the API-Football account's owner name and email).
+- 17 Dec (live): four ideas from an outside hub mockup, built into the existing design (the mockup itself was rejected:
+  Tailwind Play CDN blocked by our CSP, 34 contrast failures, single column at 669 wide). Next-match card: head-to-head
+  bar (clubs/<slug>.json `all`) + both sides' league form from standings (`#mcx`, filled in `preview()`); milestones
+  get progress bars when rendered with `MUMiles.render(el,next,{bars:true})` (items carry `bar:[cur,from,to]`, from =
+  previous round number via `PREV`; runs use the record length); `#pace` styled as a note; Explore has All / Matchday /
+  Players / History filter buttons (aria-pressed, localStorage `mu:explore`). Min-heights raised (#matchSheet 480/470,
+  #msSheet 520/530). New i18n strings: Head-to-head, League form, Explore by section.
 - The weekly data refresh task runs Tuesdays 05.31 Stockholm, so archive pages (clubs, players, comebacks) lag a
   weekend game until then; live pages (hub, season, match) are current from the feed.
 
@@ -205,8 +213,8 @@ Pick from the open items below.
 - Server-render the hub's match card in the Worker (homepage mobile LCP 3.9 s is the
   last red Lighthouse number).
 - Release-check skill (`/manutd-release`).
-- `/api/status` is public and returns the API-Football account (owner's name, email, request count). Raised 14 Dec,
-  awaiting Richard: block it in the Worker (or return only plan + request count).
+- Google Analytics: EEA/UK visitors only count after Accept, so GA shows few visits. Richard chose to add Cloudflare Web
+  Analytics (cookieless) alongside: waiting for him to enable it in the dashboard (automatic setup, or send the snippet).
 - Four archive matches still without scorers (1935 Bradford, 1954 Burnley, 1969
   Birmingham, 1986 West Ham) — labelled on player pages; need a non-Wikipedia source.
 - iOS 26 draws a glass scrim under the status bar in the Home Screen app; status-bar
