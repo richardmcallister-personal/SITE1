@@ -11,6 +11,7 @@
   function mon(d){return new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{month:"short",year:"numeric",timeZone:"UTC"})}
   function span(fr,to){var a=mon(fr),b=mon(to); return a===b?a:(yr(fr)===yr(to)?a.split(" ")[0]+"–"+b:a+" – "+b)}
   var APPS=function(n){return n>=50&&n%50===0}, GOALS=function(n){return [10,20,25,50,75].indexOf(n)>=0||(n>=100&&n%25===0)}, CS=function(n){return [10,25,50,75].indexOf(n)>=0||(n>=100&&n%25===0)};
+  var PREV=function(f,n){for(var x=n-1;x>0;x--)if(f(x))return x;return 0};
   var MEET=function(n){return n>=25&&n%25===0}, WINS=function(n){return n===10||(n>=25&&n%25===0)}, MGR=function(n){return n>=50&&n%50===0};
   function pl(t){return "/manutd/player/?p="+encodeURIComponent(t)}
   function feedRows(fx){ // finished competitive United matches from the feed, oldest first
@@ -26,13 +27,13 @@
       var f=T[p.fid]||{a:0,g:0}, a1=Math.max(p.apps1,f.a), g1=Math.max(p.g1,f.g), name=esc(String(p.n).split(" ").pop()), full=esc(p.n);
       if(!a1)return;   // not played this season: leave him out
       if(p.apps0!=null){var A=p.apps0+a1;
-        for(var k=1;k<=3;k++)if(APPS(A+k))out.push({need:k,unit:k>1?"apps":"app",score:A+k,href:pl(p.t),t:name+" is "+NUM(k)+" appearance"+(k>1?"s":"")+" away from "+(A+k),s:full+": "+A+" games in all competitions, "+a1+" this season"});
+        for(var k=1;k<=3;k++)if(APPS(A+k))out.push({need:k,unit:k>1?"apps":"app",score:A+k,bar:[A,PREV(APPS,A+k),A+k],href:pl(p.t),t:name+" is "+NUM(k)+" appearance"+(k>1?"s":"")+" away from "+(A+k),s:full+": "+A+" games in all competitions, "+a1+" this season"});
         var pass={}; D.apps.forEach(function(y){ if(y[0]===p.t||y[2]<250)return; var k=y[2]+1-A; if(k>=1&&k<=3)(pass[y[2]]=pass[y[2]]||[]).push(esc(y[1])) });
         Object.keys(pass).forEach(function(v){var k=+v+1-A, who=pass[v].length>1?pass[v].slice(0,-1).join(", ")+" and "+pass[v][pass[v].length-1]:pass[v][0];
           out.push({need:k,unit:k>1?"apps":"app",score:v/4,href:pl(p.t),t:name+" is "+NUM(k)+" appearance"+(k>1?"s":"")+" from passing "+who,s:who+": "+v+" games for United · "+full+": "+A+" (players since 1993/94)"})});
       }
       if(!p.gaps){var G=p.g0+g1;
-        for(var k2=1;k2<=2;k2++)if(GOALS(G+k2))out.push({need:k2,unit:k2>1?"goals":"goal",score:(G+k2)*2,href:pl(p.t),t:name+" is "+NUM(k2)+" goal"+(k2>1?"s":"")+" away from "+(G+k2),s:full+": "+G+" in all competitions, "+g1+" this season"});
+        for(var k2=1;k2<=2;k2++)if(GOALS(G+k2))out.push({need:k2,unit:k2>1?"goals":"goal",score:(G+k2)*2,bar:[G,PREV(GOALS,G+k2),G+k2],href:pl(p.t),t:name+" is "+NUM(k2)+" goal"+(k2>1?"s":"")+" away from "+(G+k2),s:full+": "+G+" in all competitions, "+g1+" this season"});
         var L=D.goals, low=L.length?L[L.length-1][2]:1e9;
         for(var k3=1;k3<=2;k3++){var N=G+k3; if(N<low)continue;
           L.forEach(function(y){ if(y[0]===p.t||y[2]!==N-1||y[3])return;
@@ -41,14 +42,14 @@
             out.push({need:k3,unit:k3>1?"goals":"goal",score:120-rank,href:"/manutd/history/records/#scorers",t:name+" is "+NUM(k3)+" goal"+(k3>1?"s":"")+" from passing "+esc(y[1]),s:esc(y[1])+": "+y[2]+" · "+full+": "+G+(shaky?"":" · would be "+(tie?"joint ":"")+ord(rank)+" on United’s all-time list")});
           });}
       }
-      if(p.cs!=null){var C=p.cs+(newCS[p.fid]||0); for(var k4=1;k4<=2;k4++)if(CS(C+k4))out.push({need:k4,unit:k4>1?"clean sheets":"clean sheet",score:C+k4,href:pl(p.t),t:name+" is "+NUM(k4)+" clean sheet"+(k4>1?"s":"")+" away from "+(C+k4),s:C+" in "+(p.apps0+a1)+" games, all competitions (started and finished, nothing conceded)"});}
+      if(p.cs!=null){var C=p.cs+(newCS[p.fid]||0); for(var k4=1;k4<=2;k4++)if(CS(C+k4))out.push({need:k4,unit:k4>1?"clean sheets":"clean sheet",score:C+k4,bar:[C,PREV(CS,C+k4),C+k4],href:pl(p.t),t:name+" is "+NUM(k4)+" clean sheet"+(k4>1?"s":"")+" away from "+(C+k4),s:C+" in "+(p.apps0+a1)+" games, all competitions (started and finished, nothing conceded)"});}
     });
     return out;
   }
   function managerItems(D,newRows){
     var m=D.manager; if(!m)return []; var p=m.p+newRows.length, out=[], prev=m.earlier.reduce(function(s,e){return s+e.p},0), href="/manutd/manager/?m="+encodeURIComponent(m.slug);
     for(var k=1;k<=3;k++){
-      if(MGR(p+k))out.push({need:k,unit:k>1?"games":"game",score:90,href:href,t:k===1?esc(m.name)+"’s "+ord(p+k)+" game in charge":esc(m.name)+" is "+k+" games from "+(p+k)+" in charge",s:p+" since "+mon(m.from_)+", all competitions"});
+      if(MGR(p+k))out.push({need:k,unit:k>1?"games":"game",score:90,bar:[p,PREV(MGR,p+k),p+k],href:href,t:k===1?esc(m.name)+"’s "+ord(p+k)+" game in charge":esc(m.name)+" is "+k+" games from "+(p+k)+" in charge",s:p+" since "+mon(m.from_)+", all competitions"});
       if(prev&&MGR(p+prev+k))out.push({need:k,unit:k>1?"games":"game",score:85,href:href,t:k===1?esc(m.name)+"’s "+ord(p+prev+k)+" game in charge, counting earlier spells":esc(m.name)+" is "+k+" games from "+(p+prev+k)+" in charge, counting earlier spells",s:p+" in this spell, "+prev+" before"});
     }
     return out;
@@ -71,7 +72,7 @@
       else if(k==="scoring")t="Score and it’s "+T+" games in a row with a goal"+s+": "+tail;
       else if(k==="cleansheets")t="Another clean sheet would be "+T+" in a row"+s+": "+tail;
       else t=(k==="winless"?cur+" games without a win":k==="losing"?cur+" defeats in a row":cur+" games without a goal")+s+". "+(k==="winless"?"Another":k==="losing"?"A "+ord(T)+" defeat":"Another blank")+" would be "+tail;
-      var it={need:1,unit:"next",score:score,href:"/manutd/history/records/#runs",t:t,s:"Run so far: "+cur+" since "+MU.fmtDate(fr+"T12:00:00Z",{weekday:undefined,year:"numeric"})+(sc!=="all"?"":" · Shields left out")};
+      var it={need:1,unit:"next",score:score,bar:/winless|losing|goalless/.test(k)?null:[cur,0,hit?hit[0]:T],href:"/manutd/history/records/#runs",t:t,s:"Run so far: "+cur+" since "+MU.fmtDate(fr+"T12:00:00Z",{weekday:undefined,year:"numeric"})+(sc!=="all"?"":" · Shields left out")};
       if(!best[k]||best[k].score<score)best[k]=it;
     })});
     return Object.keys(best).map(function(k){return best[k]});
@@ -113,7 +114,8 @@
       });
     });
   }
-  function row(it){return '<li><a href="'+it.href+'"><span class="mn"><b>'+(it.unit==="next"?"Next":it.need)+'</b>'+(it.unit==="next"?"game":esc(it.unit))+'</span><span class="mt">'+it.t+'<small>'+esc(it.s)+'</small></span></a></li>'}
+  function row(it,bars){var B=bars&&it.bar&&it.bar[2]>it.bar[1]?it.bar:null, pc=B?Math.max(4,Math.min(100,Math.round((B[0]-B[1])/(B[2]-B[1])*100))):0;
+    return '<li><a href="'+it.href+'"><span class="mn"><b>'+(it.unit==="next"?"Next":it.need)+'</b>'+(it.unit==="next"?"game":esc(it.unit))+'</span><span class="mt">'+it.t+'<small>'+esc(it.s)+'</small>'+(B?'<span class="msbar" aria-hidden="true"><i style="width:'+pc+'%"></i></span><span class="msnum" aria-hidden="true"><span>'+B[1]+'</span><span>'+B[0]+' / '+B[2]+'</span></span>':'')+'</span></a></li>'}
   function render(el,next,opt){
     opt=opt||{}; if(!el)return;
     build(next).then(function(R){
@@ -122,7 +124,7 @@
       el.hidden=false; el.removeAttribute("aria-busy");
       var top=it.slice(0,opt.all?99:3), rest=it.slice(opt.all?99:3);
       el.querySelector(".msbody").innerHTML=(n?'<p class="sub msfor">Before '+head+'</p>':'')+
-        (it.length?'<ul class="ms">'+top.map(row).join("")+'</ul>'+(rest.length?'<ul class="ms" hidden>'+rest.map(row).join("")+'</ul><button class="tlink msmore" type="button" aria-expanded="false">View all milestones ('+it.length+')</button>':''):'<p class="sub">Nothing within reach'+(n?' before '+head:'')+'.</p>')+
+        (it.length?'<ul class="ms">'+top.map(function(x){return row(x,opt.bars)}).join("")+'</ul>'+(rest.length?'<ul class="ms" hidden>'+rest.map(function(x){return row(x,opt.bars)}).join("")+'</ul><button class="tlink msmore" type="button" aria-expanded="false">View all milestones ('+it.length+')</button>':''):'<p class="sub">Nothing within reach'+(n?' before '+head:'')+'.</p>')+
         '<details class="msnote"><summary>How these are counted</summary><p class="sub">All competitions unless stated. Totals to '+MU.fmtDate(R.asof+"T12:00:00Z",{weekday:undefined})+'; apps from the season squad lists (1993/94 on), goals from every scorer in the archive.</p></details>';
       var b=el.querySelector(".msmore"); if(b)b.addEventListener("click",function(){var u=el.querySelectorAll("ul.ms")[1], open=u.hidden; u.hidden=!open; b.setAttribute("aria-expanded",open); b.textContent=open?"Show fewer":"View all milestones ("+it.length+")"});
     }).catch(function(){ if(opt.hideEmpty){el.hidden=true;return} el.querySelector(".msbody").innerHTML='<p class="sub">Milestones unavailable right now.</p>' });

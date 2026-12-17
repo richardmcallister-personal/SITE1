@@ -89,8 +89,8 @@ table.mini tr.rel td:first-child{box-shadow:inset 3px 0 0 var(--red)}
 h2.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border:0;padding:0;width:100%} h2.row a{font-family:var(--body);font-size:12px;color:var(--red-ink);text-decoration:none;letter-spacing:0;text-transform:none;font-weight:600}
 .lastrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--rule);font-size:14px} .lastrow .d{font-size:11px;color:var(--muted);min-width:56px} .lastrow .ha{font-size:10px;font-weight:700;color:var(--muted);background:var(--tint);padding:2px 5px;border-radius:3px} .lastrow .o{flex-grow:1;font-weight:600} .lastrow .o small{display:block;font-weight:400;color:var(--muted);font-size:11px} .lastrow .r{font-family:var(--display);font-size:18px;white-space:nowrap} .lastrow .r a{color:inherit;text-decoration:none} .lastrow .r small.tz{font-family:var(--body);font-size:10px} .lastrow .form{margin-left:2px}
 /* reserved space so cards fill in place instead of pushing the page down (CLS) */
-#matchSheet{min-height:290px} #tiles{min-height:180px;margin-top:12px} #miniSheet{min-height:350px} #otdSheet{min-height:380px} #lastSheet{min-height:300px} #fiveSheet{min-height:520px} #upSheet{min-height:310px} #msSheet{min-height:480px} #secSheet{min-height:1420px}
-@media (min-width:900px){#matchSheet{min-height:340px} #upSheet{min-height:575px} #lastSheet{min-height:340px} #fiveSheet{min-height:530px} #msSheet{min-height:505px} #otdSheet{min-height:390px} #miniSheet{min-height:360px} #secSheet{min-height:1470px}}
+#matchSheet{min-height:420px} #tiles{min-height:180px;margin-top:12px} #miniSheet{min-height:350px} #otdSheet{min-height:380px} #lastSheet{min-height:300px} #fiveSheet{min-height:520px} #upSheet{min-height:310px} #msSheet{min-height:480px} #secSheet{min-height:1420px}
+@media (min-width:900px){#matchSheet{min-height:470px} #upSheet{min-height:575px} #lastSheet{min-height:340px} #fiveSheet{min-height:530px} #msSheet{min-height:505px} #otdSheet{min-height:390px} #miniSheet{min-height:360px} #secSheet{min-height:1470px}}
 
 /* fixture rows: date + kick-off together, competition crest with its label, calendar always on the right */
 .uprow{display:grid;grid-template-columns:78px 20px minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--rule)}
@@ -126,6 +126,25 @@ details.msnote{margin-top:6px} details.msnote summary{cursor:pointer;font-size:1
 /* the hub keeps the score and recap; the timeline, ratings, photo and highlights live in the match centre */
 #lastSheet .report .rph,#lastSheet .report .rg,#lastSheet .report .rhl{display:none}
 #alerts.folded{padding-top:16px;padding-bottom:16px} #alerts.folded h2{margin:0}
+/* next match: head-to-head bar and both sides' league form */
+.mcx{border-top:1px solid var(--rule);margin:0 0 14px;padding-top:12px;display:grid;gap:12px;font-size:13px}
+.mcx .hk{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:600;margin-bottom:6px} .mcx .hk small{font-weight:400;color:var(--muted);font-size:12px}
+.mcx .bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--tint)} .mcx .bar i{display:block;height:100%}
+.mcx i.w{background:var(--red)} .mcx i.d{background:var(--draw)} .mcx i.l{background:var(--ink)}
+.mcx .lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;color:var(--muted);font-size:12px} .mcx .lg span{display:inline-flex;align-items:center;gap:5px} .mcx .lg i{width:9px;height:9px;border-radius:2px;display:inline-block} .mcx .lg b{color:var(--ink);font-variant-numeric:tabular-nums}
+.mcx .fm{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center} .mcx .fm .fk{grid-column:1/-1;font-weight:600} .mcx .fm .ft{color:var(--muted);font-size:12px;min-width:64px}
+@media (min-width:900px){.hubtop .mcx{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;max-width:640px;margin:0 auto 18px}}
+/* table: the context line as a note */
+#pace:not(:empty){background:var(--tint);border-radius:10px;padding:10px 12px;color:var(--ink);font-size:13px;line-height:1.4;box-shadow:inset 3px 0 0 var(--red)}
+/* milestones: progress to the round number */
+.ms .msbar{display:block;height:6px;border-radius:3px;background:var(--tint);margin-top:8px;overflow:hidden} .ms .msbar i{display:block;height:100%;background:var(--red);border-radius:3px}
+.ms .msnum{display:flex;justify-content:space-between;font-size:11px;font-weight:400;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+/* Explore: filter by section */
+.xfilt{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.xfilt button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.xfilt button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.xfilt button:focus-visible{outline:2px solid var(--red-ink);outline-offset:2px}
+#secSheet.filtered{min-height:0!important} .xgroup[hidden]{display:none}
 </style><!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QZZVNDNYN9"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:'AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE,IS,LI,NO,GB,CH'.split(',')});try{var c=localStorage.getItem('mu:consent');if(c)gtag('consent','update',{analytics_storage:c==='granted'?'granted':'denied'})}catch(e){}gtag('js',new Date());gtag('config','G-QZZVNDNYN9');</script>
@@ -158,18 +177,19 @@ details.msnote{margin-top:6px} details.msnote summary{cursor:pointer;font-size:1
   </div>
   <div class="col">
   <div class="sheet" id="secSheet"><a id="more"></a><h2 class="row">Explore United</h2>
-    <div class="xgroup"><h3>Matchday</h3><ul class="secs">
+    <div class="xfilt" role="group" aria-label="Explore by section"><button type="button" aria-pressed="true" data-x="">All</button><button type="button" aria-pressed="false" data-x="m">Matchday</button><button type="button" aria-pressed="false" data-x="p">Players</button><button type="button" aria-pressed="false" data-x="h">History</button></div>
+    <div class="xgroup" data-x="m"><h3>Matchday</h3><ul class="secs">
       <li><a href="/manutd/news/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></span><span><b>News briefing</b><small>Each story once, morning and evening</small></span><span class="ch">›</span></a></li>
       <li><a href="/manutd/trips/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span><b>Plan a trip</b><small>Flights, hotels and prices for every fixture</small></span><span class="ch">›</span></a></li>
       <li><a href="/manutd/grounds/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b>Away ground guides</b><small>17 away days: getting there, the away end, getting home</small></span><span class="ch">›</span></a></li>
       <li><a href="/manutd/links/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span><b>Official sites and tickets</b><small>Club, tickets, travel and fan links</small></span><span class="ch">›</span></a></li>
     </ul></div>
-    <div class="xgroup"><h3>Players</h3><ul class="secs">
+    <div class="xgroup" data-x="p"><h3>Players</h3><ul class="secs">
       <li><a href="/manutd/squad/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span><b>Squad, availability and team picker</b><small>Who's fit, who's out, this season's numbers</small></span><span class="ch">›</span></a></li>
       <li><a href="/manutd/youth/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 9l7-6 7 6M5 15l7 6 7-6"/></svg></span><span><b>Academy and loans</b><small>Loan watch and the route to a debut</small></span><span class="ch">›</span></a></li>
       <li><a href="/manutd/numbers/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14M7 4v16M17 4v16"/></svg></span><span><b>Who wore this number?</b><small>Every holder since 1993, and 1–11 at the finals</small></span><span class="ch">›</span></a></li>
     </ul></div>
-    <div class="xgroup"><h3>History</h3><ul class="secs">
+    <div class="xgroup" data-x="h"><h3>History</h3><ul class="secs">
       <li><a href="/manutd/history/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Seasons, players and records</b><small>140 seasons, 770 players, 33 managers</small></span><span class="ch">›</span></a></li>
       <li><a href="/manutd/find/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11h5M11 8.5v5"/></svg></span><span><b>Find that match from what you remember</b><small>Any game since 1886: a scorer, the opponent, roughly when</small></span><span class="ch">›</span></a></li>
       <li><a href="/manutd/kits/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4 4 7l2 4 2-1v10h8V10l2 1 2-4-4-3a4 4 0 0 1-8 0Z"/></svg></span><span><b>Shirt museum: every kit since 1878</b><small>445 shirts, and your own collection</small></span><span class="ch">›</span></a></li>
@@ -245,7 +265,7 @@ details.msnote{margin-top:6px} details.msnote summary{cursor:pointer;font-size:1
     $("matchSheet").innerHTML='<div class="k"><span>Next · '+MU.esc(f.comp)+'</span><span class="pill" id="pill">'+when(f.ko)+'</span></div>'+
       '<div class="vs"><div class="team">'+MU.crest(f.home?"Manchester United":f.opp,56)+(f.home?"United":MU.esc(f.opp))+'</div><div class="time">'+MU.fmtLocal(f.ko)+'<small>'+(MU.IN_UK?"UK":MU.fmtKO(f.ko,true).replace(/<[^>]+>/g," ").replace(/^\S+\s+/,""))+MU.prov(f)+'</small></div><div class="team">'+MU.crest(f.home?f.opp:"Manchester United",56)+(f.home?MU.esc(f.opp):"United")+'</div></div>'+
       '<p class="line">'+MU.fmtDate(f.ko,{weekday:"long",year:undefined})+' · '+MU.esc(f.venue)+'</p>'+
-      '<div class="acts"><a class="btn" id="mcBtn" href="/manutd/season/">Match centre</a><a class="btn ghost" href="/manutd/trips/">'+(f.home?"Plan the day":"Plan the trip")+'</a></div>'+
+      '<div class="mcx" id="mcx" hidden></div><div class="acts"><a class="btn" id="mcBtn" href="/manutd/season/">Match centre</a><a class="btn ghost" href="/manutd/trips/">'+(f.home?"Plan the day":"Plan the trip")+'</a></div>'+
       '<details><summary>Match preview</summary><div class="preview" id="preview"></div></details>';
     setInterval(function(){var p=$("pill"); if(p)p.textContent=when(f.ko)},30000);
   }
@@ -268,6 +288,12 @@ details.msnote{margin-top:6px} details.msnote summary{cursor:pointer;font-size:1
       var me=res[3]&&res[3].response[0]?res[3].response[0].league.standings[0].filter(function(r){return r.team.id===MU.TEAM})[0]:null, them=res[3]&&res[3].response[0]?res[3].response[0].league.standings[0].filter(function(r){return r.team.name===f.opp||(MU.crest(r.team.name,1).match(/crests\/([^"]+)\.png/)||[])[1]===slug})[0]:null;
       var h2hP=canon?fetch("/manutd/history/clubs/"+canon.slug+".json").then(function(r){return r.json()}).catch(function(){return null}):Promise.resolve(null);
       h2hP.then(function(c){
+        var x=document.getElementById("mcx"), on=MU.esc(f.opp.split(" ")[0]), xh="";
+        if(x&&c&&c.all&&c.all.p){var a=c.all, pc=function(n){return (n/a.p*100).toFixed(1)+"%"};
+          xh+='<div class="hh"><div class="hk"><span>Head-to-head</span><small>'+a.p+' <span>Played</span></small></div><div class="bar" aria-hidden="true"><i class="w" style="width:'+pc(a.w)+'"></i><i class="d" style="width:'+pc(a.d)+'"></i><i class="l" style="width:'+pc(a.l)+'"></i></div>'+
+            '<div class="lg"><span><i class="w"></i>United <b>'+a.w+'</b></span><span><i class="d"></i>Drawn <b>'+a.d+'</b></span><span><i class="l"></i>'+on+' <b>'+a.l+'</b></span></div></div>'}
+        if(x&&me&&me.form)xh+='<div class="fm"><span class="fk">League form</span><span class="ft">United</span>'+MU.form(me.form)+(them&&them.form?'<span class="ft">'+on+'</span>'+MU.form(them.form):'')+'</div>';
+        if(x&&xh){x.innerHTML=xh; x.hidden=false}
         var html='<h3>Match preview</h3><div class="two"><div>';
         if(c){var a=c.all; html+='<div class="h2h"><div><b>'+a.p+'</b><span>Played</span></div><div><b>'+a.w+'</b><span>United</span></div><div><b>'+a.d+'</b><span>Drawn</span></div><div><b>'+a.l+'</b><span>'+MU.esc(f.opp.split(" ")[0])+'</span></div></div><h3>Last five meetings</h3><ul>'+c.matches.slice(-5).reverse().map(function(m){var res=m.gf>m.ga?"W":m.gf<m.ga?"L":"D"; return '<li><span>'+MU.fmtDate(m.d+"T12:00:00Z",{year:"numeric"})+' <small>'+(m.h?"H":"A")+' · '+MU.esc(m.div||"")+'</small></span><span>'+m.gf+'–'+m.ga+' '+MU.form(res)+'</span></li>'}).join("")+'</ul><p class="sub" style="margin:4px 0 0"><a href="/manutd/club/?c='+encodeURIComponent(c.name)+'">Full head-to-head →</a></p>'}
         else html+='<p class="sub">No head-to-head in the archive for '+MU.esc(f.opp)+'.</p>';
@@ -280,7 +306,7 @@ details.msnote{margin-top:6px} details.msnote summary{cursor:pointer;font-size:1
     }).catch(function(){});
   }
   preview(next);
-  if(window.MUMiles)MUMiles.render($("msSheet"),null);
+  if(window.MUMiles)MUMiles.render($("msSheet"),null,{bars:true});
   // ---- On this day
   fetch("/manutd/history/onthisday.json").then(function(r){return r.json()}).then(function(O){
     var d=new Date(), md=d.toLocaleDateString("en-GB",{month:"2-digit",day:"2-digit",timeZone:MU.TZ}).split("/").reverse().join("-"), ms=O[md]||[], yr=d.getFullYear();
@@ -325,6 +351,12 @@ details.msnote{margin-top:6px} details.msnote summary{cursor:pointer;font-size:1
     if(up.length)$("upcoming").innerHTML=up.map(function(m){var home=m.teams.home.id===MU.TEAM, opp=home?m.teams.away:m.teams.home, k=MU.ko(m); return upRow(home,opp.name,k.ko,m.league.name,m.fixture.venue&&m.fixture.venue.name,k,m.fixture.id,MU.fixFor(opp.name,home,m.fixture.date))}).join("");
   }).catch(function(e){MU.apiDown($("last"),e)});
 
+  // Explore: show one section at a time; the choice is remembered on this device
+  (function(){var box=document.querySelector(".xfilt"), sheet=$("secSheet"), k="mu:explore"; if(!box)return;
+    function pick(v,save){box.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.x===v)});
+      sheet.querySelectorAll(".xgroup").forEach(function(g){g.hidden=!!v&&g.dataset.x!==v}); sheet.classList.toggle("filtered",!!v); if(save)try{localStorage.setItem(k,v)}catch(e){}}
+    var v=""; try{v=localStorage.getItem(k)||""}catch(e){} if(!/^[mph]?$/.test(v))v=""; pick(v);
+    box.addEventListener("click",function(e){var b=e.target.closest("button"); if(b)pick(b.dataset.x,true)})})();
   // Match alerts can be folded away; the choice is remembered on this device
   (function(){var b=$("alertFold"), body=$("alertBody"), k="mu:alertsHidden";
     function set(h,save){body.hidden=h; b.setAttribute("aria-expanded",!h); b.textContent=h?"Show":"Hide"; $("alerts").classList.toggle("folded",h); if(save)try{localStorage.setItem(k,h?"1":"0")}catch(e){}}
