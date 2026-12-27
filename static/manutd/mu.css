@@ -468,11 +468,13 @@ footer.mu.big{display:block}
    Night-blue masthead, page titles and scores in condensed Archivo (self-hosted), white and pale-steel bands, Richard's own
    photographs; red only for United's goals and the one main action. Hub, Season and Archive carry body.fl (full-width
    bands, .sec); every other page keeps its cards and takes the masthead, type and footer from here. */
+/* stand-in with the same line widths until the real font lands, so headings keep their line breaks */
+@font-face{font-family:"MU Head Wait";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");font-weight:100 900;size-adjust:82.3%;ascent-override:113%;descent-override:27%;line-gap-override:0%}
 @font-face{font-family:"MU Head";src:url(assets/fonts/archivo-head-latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-17F,U+18F,U+192,U+1E6-1E7,U+1EA-1EB,U+218-21B,U+1E9E,U+20BA}
 @font-face{font-family:"MU Head";src:url(assets/fonts/archivo-head-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2212}
 @font-face{font-family:Archivo;src:url(assets/fonts/archivo-latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-17F,U+18F,U+192,U+1E6-1E7,U+1EA-1EB,U+218-21B,U+1E9E,U+20BA}
 @font-face{font-family:Archivo;src:url(assets/fonts/archivo-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2212}
-:root{--cond:"MU Head","Arial Narrow",system-ui,sans-serif;--score:var(--cond);--brand:var(--cond);--display:var(--cond);--body:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--head:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+:root{--cond:"MU Head","MU Head Wait","Arial Narrow",system-ui,sans-serif;--score:var(--cond);--brand:var(--cond);--display:var(--cond);--body:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--head:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
  --night:#0b1a2b;--on-night:#fff;--mist:#c4ced8;--night-rule:#2b3b4d;--steel:#aab2b7;--px:clamp(20px,4vw,56px);--gap:clamp(56px,7.6vw,104px);
  --bg:#eef1f3;--paper:#fff;--ink:#14171a;--muted:#565e64;--rule:#d5dadd;--tint:#e6eaed;--nav:#0b1a2b;--black:#14171a;--muted-on-black:#aab8c5;--frost:rgba(11,26,43,.94)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1418;--paper:#171d23;--ink:#f4f6f7;--muted:#a8b2ba;--rule:#2c353d;--tint:#232b32;--nav:#081320;--night:#081320;--black:#232b32;--muted-on-black:#a8b7c4;--steel:#5f6b75}}
@@ -522,6 +524,8 @@ body.fl{padding-left:0;padding-right:0;background:var(--paper);font-size:17px}
 .fl .wrap{max-width:none} .fl .mast::before{left:0;right:0}
 .btn[hidden],.prefs[hidden]{display:none}
 .fl .mast,.fl footer.mu.big{padding-left:max(var(--px),calc(50% - 664px),env(safe-area-inset-left,0px));padding-right:max(var(--px),calc(50% - 664px),env(safe-area-inset-right,0px))}
+/* before the script builds the masthead: hold its exact height, so the page doesn't jump when it does */
+.fl .wrap>nav.munav{display:none} .fl .wrap>header.mu{position:sticky;top:0;box-sizing:border-box;height:64px;padding:0 var(--px)}
 .fl footer.mu.big{margin-top:0}
 .fl.over .mast::before{opacity:0} .fl.over .mast.solid::before{opacity:1}
 :where(.fl) .sec{padding:var(--gap) max(var(--px),calc(50% - 664px))} :where(.fl) .sec.alt{background:var(--bg)} :where(.fl) .sec.night{background:var(--night);color:#fff}
@@ -536,7 +540,7 @@ body.fl{padding-left:0;padding-right:0;background:var(--paper);font-size:17px}
 :where(.fl) .sec .sub{font-size:15px}
 :where(.fl) .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,72px);align-items:start} @media (max-width:899px){:where(.fl) .duo{grid-template-columns:minmax(0,1fr)}}
 /* opening photograph */
-:where(.fl) .hero{position:relative;display:flex;flex-direction:column;background:var(--night);overflow:hidden;margin-top:calc(-1*var(--mast,60px))}
+:where(.fl) .hero{position:relative;display:flex;flex-direction:column;background:var(--night);overflow:hidden;margin-top:calc(-1*var(--mast,64px))}
 :where(.fl) .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 :where(.fl) .hero .ht{position:relative;padding:calc(var(--mast,60px) + clamp(14px,2vw,30px)) max(var(--px),calc(50% - 664px)) 40px}
 :where(.fl) .hero h1 span{display:block}

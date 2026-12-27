@@ -1,4 +1,4 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Manchester United · Season</title>
 <link rel="icon" href="/manutd/assets/favicon-32.png" type="image/png"><link rel="apple-touch-icon" href="/manutd/assets/apple-touch-icon.png"><link rel="manifest" href="/manutd/manifest.webmanifest"><meta name="theme-color" content="#0b1a2b"><meta name="apple-mobile-web-app-title" content="Man Utd">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -41,7 +41,7 @@
 <link rel="apple-touch-startup-image" media="screen and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/manutd/assets/splash/1488x2266.png">
 <link rel="apple-touch-startup-image" media="screen and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/manutd/assets/splash/2266x1488.png">
 
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap">
+<link rel="preload" href="/manutd/assets/fonts/archivo-head-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/manutd/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/manutd/mu.css">
 <style>
 /* season comparison (United tab): controls, chips with line swatches, inline SVG chart, readout */
@@ -92,6 +92,10 @@
 @media (max-width:640px){:is(#pl,#ucl) :is(th,td):is(:nth-child(4),:nth-child(5),:nth-child(6)){display:none} :is(#pl,#ucl) table.mu{min-width:0}}
 .fl div.comp{margin:0;padding:var(--gap) max(var(--px),calc(50% - 664px));background:var(--bg)} .comp .sheet h2{font-size:32px}
 #paceSheet .filters button,#paceSheet .cmpctl button,#paceSheet .cmpadd button{border-radius:6px} #paceSheet .statrow .k,#paceStats .k{font-size:14px} #paceSheet button.btn{background:transparent;color:var(--ink);border:2px solid var(--steel)}
+/* room held for the live data, so nothing moves while someone scrolls */
+#paceSheet:not([hidden]){min-height:1307px} #paceNote{min-height:95px} #paceStats:empty{min-height:95px} #cmpChips:empty{min-height:36px} #paceChart:empty{min-height:340px} #cmpRead:empty{min-height:49px} #results:empty{min-height:927px} #fixtures:empty{min-height:1296px} #usTiles{min-height:79px} #seasonL{min-height:27px}
+@media (max-width:899px){#paceSheet:not([hidden]){min-height:1295px} #results:empty{min-height:1778px} #fixtures:empty{min-height:2511px} #usTiles{min-height:181px}}
+@media (max-width:640px){#paceSheet:not([hidden]){min-height:1739px} #paceNote{min-height:108px} #paceStats:empty{min-height:250px} #cmpChips:empty{min-height:119px} #paceChart:empty{min-height:262px} #cmpRead:empty{min-height:76px} #results:empty{min-height:2475px} #fixtures:empty{min-height:2498px} #usTiles{min-height:227px} #seasonL{min-height:52px}}
 </style>
 <style> .logo{width:20px;height:20px;object-fit:contain;vertical-align:-4px;margin-right:6px}</style>
 <!-- Google tag (gtag.js) -->
@@ -110,7 +114,7 @@
 <div id="sections">
 <nav class="pills tabs" id="tabs" aria-label="Competitions"></nav>
 <div data-tab="united" id="united">
-  <section class="sec" id="paceSheet" hidden>
+  <section class="sec" id="paceSheet">
     <h2 id="paceT">This season against every other</h2>
     <p class="lede" id="paceNote"></p>
     <div class="h2h" id="paceStats"></div>
@@ -268,7 +272,7 @@
       return {id:y+"-"+String(y+1).slice(2),tier:1,w2:0,m:all.map(function(m){var h=m.teams.home.id===MU.TEAM; return [h?1:0,h?m.goals.home:m.goals.away,h?m.goals.away:m.goals.home]})}}).catch(function(){return null});
     Promise.all([fetch("/manutd/history/pace.json").then(function(r){return r.json()}),cur]).then(function(r){P=r[0]; CUR=r[1]; if(CUR)delete P[CUR.id]; list();
       if(fromUrl)qc.forEach(function(s){add(s)}); else {var last=Object.keys(P).sort().pop(); if(last)add(last); quick("best").slice(0,1).concat(quick("near")).forEach(function(s){if(sel.length<4)add(s)})}
-      draw()}).catch(function(){});
+      draw()}).catch(function(){if(!P)$("paceSheet").hidden=true});
   })();
   MU.api("ucl").then(function(j){
     var groups=j.response[0].league.standings; var rows=groups.length===1?groups[0]:[].concat.apply([],groups);

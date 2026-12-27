@@ -18,6 +18,8 @@ dev.manutd.wiki. **Not on `main`**; Richard decides. So `main` and `redesign` di
 - Home states: upcoming, live, just finished (6 h), no fixture. The season bars come from the fixtures feed.
 - `seats.json` (cheapest seat per home game) is written by `python3 tools/build_seats.py` from `AVAIL` in
   `trips/index.html`; run it whenever seat prices change.
+- Sections filled by live data hold their height in advance (the "room held" rules in Home and Season), so the page doesn't
+  jump while scrolling. If a section's size changes, update its number there for desktop, tablet and phone.
 - Hero photos are 1200 px wide, soft on a large Mac screen. Originals at 2400 px would fix that.
 
 ## State of the site

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Manchester United · Hub</title>
 <link rel="icon" href="/manutd/assets/favicon-32.png" type="image/png"><link rel="apple-touch-icon" href="/manutd/assets/apple-touch-icon.png"><link rel="manifest" href="/manutd/manifest.webmanifest"><meta name="theme-color" content="#0b1a2b"><meta name="apple-mobile-web-app-title" content="Man Utd">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -41,7 +41,7 @@
 <link rel="apple-touch-startup-image" media="screen and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/manutd/assets/splash/1488x2266.png">
 <link rel="apple-touch-startup-image" media="screen and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/manutd/assets/splash/2266x1488.png">
 
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap">
+<link rel="preload" href="/manutd/assets/fonts/archivo-head-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/manutd/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/manutd/mu.css">
 <style>
 /* opening: the next match over the ground at dusk, its facts on the night band below */
@@ -84,6 +84,10 @@ table.mini{width:100%;border-collapse:collapse;font-size:17px;font-variant-numer
 .shots{display:grid;grid-template-columns:2.1fr 1fr;gap:24px} .shots figure{margin:0;min-width:0} .shots img{display:block;width:100%;height:clamp(300px,37vw,520px);object-fit:cover} .shots figcaption{margin-top:10px;font-size:16px;color:var(--muted)} .shots figcaption a{color:inherit;text-underline-offset:4px} @media (max-width:640px){.shots{grid-template-columns:minmax(0,1fr)} .shots figure+figure img{height:400px}}
 /* alerts */
 .alertRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:22px} .prefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 28px;margin:16px 0 0} .prefs label{display:flex;gap:10px;align-items:center;min-height:44px} .prefs input{width:20px;height:20px;accent-color:var(--red)} .prefs[hidden]{display:none}
+/* room held for everything that arrives with the live data, so nothing moves while someone scrolls */
+#bars:empty{min-height:calc(var(--u)*10.3)} #pts{min-height:34px} #report{min-height:224px} #mini{min-height:280px} #pace{min-height:23px} #tileNews{min-height:105px} #seatNote{min-height:23px} #msL{min-height:32px} #msSheet .msbody{min-height:424px} #otdNote{min-height:32px} #otd:empty{min-height:190px} #otdSheet{min-height:620px} #lastSheet{min-height:781px} #msSheet{min-height:1146px}
+@media (max-width:899px){#bars:empty{min-height:calc(var(--u)*9.2)} #pts,#msL,#otdNote{min-height:27px} #report{min-height:194px} #upcoming{min-height:620px} #otd:empty{min-height:144px} #otdSheet{min-height:460px} #matchSheet.up{min-height:320px} #lastSheet{min-height:968px} #msSheet{min-height:1086px}}
+@media (max-width:640px){.barsub{min-height:96px} #pts,#msL{min-height:54px} #report{min-height:205px} #mini{min-height:305px} #pace,#seatNote{min-height:45px} #upcoming{min-height:644px} #msSheet .msbody{min-height:508px} #otd:empty{min-height:325px} #otdSheet{min-height:628px} #matchSheet.up{min-height:380px} #lastSheet{min-height:1010px} #msSheet{min-height:1266px}}
 .wait{color:var(--muted)}
 </style><!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QZZVNDNYN9"></script>
@@ -203,9 +207,9 @@ table.mini{width:100%;border-collapse:collapse;font-size:17px;font-variant-numer
     var sc=f?MU.goalEvents(f).filter(function(e){return e.ok}):[];
     var line=function(t){var l=sc.filter(function(e){return e.team.id===t.id}); return l.length?'<b>'+esc(MU.short(t.name))+'</b> '+esc(l.map(function(e){return e.player.name.split(" ").pop()+" "+e.time.elapsed+(e.time.extra?"+"+e.time.extra:"")+"'"+(e.detail==="Penalty"?" pen":e.detail==="Own Goal"?" og":"")}).join(", ")):""};
     var g=[line(H),line(A)].filter(Boolean).join("<br>");
-    $("matchSheet").innerHTML='<div class="row"><p class="goals">'+(g||esc(m.league.name)+(m.fixture.venue&&m.fixture.venue.name?", "+esc(m.fixture.venue.name):""))+'</p><div class="acts"><a class="btn" href="/manutd/match/?id='+m.fixture.id+'">Match centre</a><a class="btn lt" href="/manutd/season/#premier-league">Table</a></div></div>';
+    $("matchSheet").classList.remove("up"); $("matchSheet").innerHTML='<div class="row"><p class="goals">'+(g||esc(m.league.name)+(m.fixture.venue&&m.fixture.venue.name?", "+esc(m.fixture.venue.name):""))+'</p><div class="acts"><a class="btn" href="/manutd/match/?id='+m.fixture.id+'">Match centre</a><a class="btn lt" href="/manutd/season/#premier-league">Table</a></div></div>';
   }
-  if(next)cardUpcoming(next); else {headline("Manchester United","since 1878"); $("matchSheet").innerHTML='<p class="goals">No fixture in the diary yet.</p>'}
+  if(next){$("matchSheet").classList.add("up"); cardUpcoming(next)} else {headline("Manchester United","since 1878"); $("matchSheet").innerHTML='<p class="goals">No fixture in the diary yet.</p>'}
   // ---- Match preview: record against them, last five meetings, form, doubts, the kit
   function preview(f){ if(!f||!$("preview"))return; var slugOf=function(n){return (MU.crest(n,1).match(/crests\/([^"]+)\.png/)||[])[1]}, slug=slugOf(f.opp);
     var get=function(u){return fetch(u).then(function(r){return r.json()}).catch(function(){return null})};
