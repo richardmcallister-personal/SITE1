@@ -1,6 +1,6 @@
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Manchester United · Season</title>
-<link rel="icon" href="/manutd/assets/favicon-32.png" type="image/png"><link rel="apple-touch-icon" href="/manutd/assets/apple-touch-icon.png"><link rel="manifest" href="/manutd/manifest.webmanifest"><meta name="theme-color" content="#da020e"><meta name="apple-mobile-web-app-title" content="Man Utd">
+<link rel="icon" href="/manutd/assets/favicon-32.png" type="image/png"><link rel="apple-touch-icon" href="/manutd/assets/apple-touch-icon.png"><link rel="manifest" href="/manutd/manifest.webmanifest"><meta name="theme-color" content="#0b1a2b"><meta name="apple-mobile-web-app-title" content="Man Utd">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/manutd/assets/splash/1290x2796.png">
 <link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/manutd/assets/splash/2796x1290.png">
@@ -80,6 +80,18 @@
 .plrow .d{font-size:11px;color:var(--muted);line-height:1.25} .plrow .stx{display:block} @media (max-width:640px){.plrow .stx{display:inline}} .plrow.live .d .stx{color:var(--red-ink);font-weight:700} .plrow .h{text-align:right;display:flex;justify-content:flex-end;align-items:center;gap:6px;min-width:0} .plrow .a{display:flex;align-items:center;gap:6px;min-width:0} .plrow .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .plrow .short{display:none} @media (max-width:640px){.plrow .long{display:none} .plrow .short{display:inline}}
 .plrow .sc{font-family:var(--display);font-size:18px;min-width:52px;text-align:center;padding:2px 8px;border-radius:6px;background:var(--tint)} .plrow .sc a{color:inherit;text-decoration:none;display:block} .plrow.live .sc{background:var(--red);color:#fff} .plrow.ns .sc{font-family:var(--body);font-size:12px;font-weight:600} .plrow.us .n{font-weight:700}
 @media (max-width:640px){.plrow{grid-template-columns:1fr auto 1fr;gap:2px 6px;font-size:13px;padding:6px 0} .plrow .d{grid-column:1/-1;font-size:10px;letter-spacing:0} .plrow .crest{width:18px;height:18px} .plrow .sc{min-width:46px;font-size:16px}}
+/* Floodlights */
+.shead{padding-bottom:clamp(28px,3vw,44px)} .shead h1{font-size:clamp(72px,11.5vw,168px);line-height:.9}
+.now{display:flex;flex-wrap:wrap;gap:24px clamp(32px,5vw,72px);margin-top:36px} .now span{display:block;font-size:15px;color:var(--mist)} .now b{display:block;font-size:22px;font-weight:650;line-height:1.25;margin-top:4px} .now a{color:#fff;text-underline-offset:5px} .now small{display:block;font-size:15px;color:var(--mist);margin-top:2px}
+@media (max-width:640px){.now{display:grid;grid-template-columns:1fr 1fr;gap:20px} #usTiles>div:last-child{grid-column:auto}}
+#paceNote{margin-bottom:22px} .cmpchart text{font-size:13px} .cmpsel,.cmpchk,.cmpread,.cmpchips>span{font-size:15px} .cmpchips>span,.cmpadd input{border-radius:6px} .cmpctl select,.calbar select,.plsel select{min-height:44px;font-size:16px}
+#paceStats{margin-bottom:20px} .calbar select{border-radius:6px} .key{margin:0;color:var(--muted)}
+.fl .fxlist{border-bottom:1px solid var(--rule)} .fl .fxlist li{border-top:1px solid var(--rule);border-bottom:0;break-inside:avoid;grid-template-columns:112px minmax(0,1fr) auto;padding:12px 0} .fl .fxlist .o{font-size:18px} .fl .fxlist .o small,.fl .fxlist .d{font-size:15px} .fl .fxlist .r b.sc{font-size:30px;min-width:58px;line-height:1} .fl .fxlist li.won b.sc{color:var(--red-ink)}
+@media (min-width:1000px){.fl .fxlist{columns:2;column-gap:72px;border-bottom:0}} @media (max-width:640px){.fl .fxlist .d{font-size:14px} .calbar select{border-radius:6px} .fl .fxlist li{grid-template-columns:92px minmax(0,1fr) auto}}
+.calbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0} #fixtures-tab .calpop{left:auto;right:0} @media (max-width:640px){#fixtures-tab .calpop{left:0;right:auto}}
+@media (max-width:640px){:is(#pl,#ucl) :is(th,td):is(:nth-child(4),:nth-child(5),:nth-child(6)){display:none} :is(#pl,#ucl) table.mu{min-width:0}}
+.fl div.comp{margin:0;padding:var(--gap) max(var(--px),calc(50% - 664px));background:var(--bg)} .comp .sheet h2{font-size:32px}
+#paceSheet .filters button,#paceSheet .cmpctl button,#paceSheet .cmpadd button{border-radius:6px} #paceSheet .statrow .k,#paceStats .k{font-size:14px} #paceSheet button.btn{background:transparent;color:var(--ink);border:2px solid var(--steel)}
 </style>
 <style> .logo{width:20px;height:20px;object-fit:contain;vertical-align:-4px;margin-right:6px}</style>
 <!-- Google tag (gtag.js) -->
@@ -87,30 +99,20 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:'AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE,IS,LI,NO,GB,CH'.split(',')});try{var c=localStorage.getItem('mu:consent');if(c)gtag('consent','update',{analytics_storage:c==='granted'?'granted':'denied'})}catch(e){}gtag('js',new Date());gtag('config','G-QZZVNDNYN9');</script>
 <!--ld--><meta name="description" content="Manchester United's current season: every fixture and result, Premier League and Champions League tables, scorers and calendar subscriptions.">
 <script type="application/ld+json" id="ld-site">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://manutd.wiki/#website","url":"https://manutd.wiki/","name":"manutd.wiki","description":"An independent Manchester United supporters' hub (not affiliated with the club).","inLanguage":["en","ga","es","fr","de","sv","da"],"about":{"@id":"https://manutd.wiki/#team"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://manutd.wiki/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"SportsTeam","@id":"https://manutd.wiki/#team","name":"Manchester United","alternateName":["Manchester United F.C.","Man Utd"],"sport":"Association football","foundingDate":"1878","url":"https://www.manutd.com/","location":{"@type":"StadiumOrArena","name":"Old Trafford","address":"Sir Matt Busby Way, Old Trafford, Manchester M16 0RA, United Kingdom"},"sameAs":["https://en.wikipedia.org/wiki/Manchester_United_F.C.","https://www.wikidata.org/wiki/Q18656"]},{"@type":"WebPage","@id":"https://manutd.wiki/season/#page","url":"https://manutd.wiki/season/","name":"This season · manutd.wiki","description":"Manchester United's current season: every fixture and result, Premier League and Champions League tables, scorers and calendar subscriptions.","isPartOf":{"@id":"https://manutd.wiki/#website"},"about":{"@id":"https://manutd.wiki/#team"},"inLanguage":"en","breadcrumb":{"@id":"https://manutd.wiki/season/#crumbs"}},{"@type":"BreadcrumbList","@id":"https://manutd.wiki/season/#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Hub","item":"https://manutd.wiki/"},{"@type":"ListItem","position":2,"name":"This season","item":"https://manutd.wiki/season/"}]}]}</script><!--/ld-->
-</head><body><a class="skip" href="#main-content">Skip to main content</a><div class="wrap">
-<header class="mu">
-  <a class="brand" href="/manutd/"><img src="/manutd/assets/crest-88.webp" srcset="/manutd/assets/crest-44.webp 44w, /manutd/assets/crest-88.webp 88w, /manutd/assets/crest-132.webp 132w" sizes="44px" alt="Manchester United crest" width="44" height="45" decoding="async"><h1><small>Season 2026/27</small>Manchester<br>United</h1></a>
-  <div class="from">Season<span>United · Premier League · Champions League</span></div>
-</header>
+</head><body class="fl"><a class="skip" href="#main-content">Skip to main content</a><div class="wrap">
+<header class="mu"><a class="brand" href="/manutd/"><img src="/manutd/assets/crest-88.webp" srcset="/manutd/assets/crest-44.webp 44w, /manutd/assets/crest-88.webp 88w, /manutd/assets/crest-132.webp 132w" sizes="44px" alt="Manchester United crest" width="44" height="45" decoding="async"><span class="bname" translate="no">manutd.wiki</span></a></header>
 <nav class="munav" aria-label="Sections"></nav>
 <main id="main-content" tabindex="-1">
 
-<div class="ticker" id="ticker"><span><span class="k">Last season</span><span class="v">3rd · 71 pts</span></span><span><span class="k">Manager</span><span class="v">Mauricio Pochettino</span></span><span><span class="k">Europe</span><span class="v">Champions League</span></span></div>
+<section class="sec night shead"><h1 id="seasonT">2026–27</h1><p class="lede" id="seasonL">Every fixture, result and table, as it happens.</p>
+  <div class="now" id="usTiles"><div><span>Premier League</span><b>–</b><small>&nbsp;</small></div><div><span>Champions League</span><b>–</b><small>&nbsp;</small></div><div><span>Next match</span><b>–</b><small>&nbsp;</small></div><div><span>Manager</span><b>Mauricio Pochettino</b><small>Since 18 November</small></div></div></section>
 
 <div id="sections">
 <nav class="pills tabs" id="tabs" aria-label="Competitions"></nav>
 <div data-tab="united" id="united">
-  <div class="sheet" id="usNow"><h2>United this season</h2><div class="h2h now" id="usTiles"><div><b>–</b><span>Premier League</span><small>&nbsp;</small></div><div><b>–</b><span>Champions League</span><small>&nbsp;</small></div><div><b>–</b><span>Next match</span><small>&nbsp;</small></div></div></div>
-  <div class="two">
-    <div class="sheet" id="results-tab"><h2>Results</h2><ul class="fxlist" id="results"></ul></div>
-    <div class="sheet" id="fixtures-tab"><h2>Remaining fixtures</h2>
-      <div class="calbar"><label class="sr" for="calScope">Which games</label><select id="calScope"><option value="">Every game</option><option value="?comp=pl">Premier League</option><option value="?comp=europe">Europe</option><option value="?venue=home">Home games</option><option value="?venue=away">Away games</option></select><span id="calMenu"></span></div>
-      <p class="sub" style="margin:0 0 10px">A subscription updates itself: <span class="prov">Provisional</span> kick-offs move to the confirmed time when the TV picks are announced, and ticket ballot dates are included. A downloaded file is a one-off copy.</p>
-      <ul class="fxlist" id="fixtures"></ul></div>
-  </div>
-  <div class="sheet" id="paceSheet" hidden>
-    <h2>This season against every other</h2>
-    <p class="sub" id="paceNote" style="margin:0 0 10px"></p>
+  <section class="sec" id="paceSheet" hidden>
+    <h2 id="paceT">This season against every other</h2>
+    <p class="lede" id="paceNote"></p>
     <div class="h2h" id="paceStats"></div>
     <div class="cmpctl">
       <div class="filters" id="cmpVenue" role="group" aria-label="Which games"><button type="button" data-v="" aria-pressed="true">All games</button><button type="button" data-v="home" aria-pressed="false">Home</button><button type="button" data-v="away" aria-pressed="false">Away</button></div>
@@ -127,7 +129,12 @@
     <div class="cmpread" id="cmpRead" aria-live="polite"></div>
     <p class="cmpshare"><button type="button" class="btn" id="cmpCopy">Copy link</button> <span class="sub" id="cmpCopied"></span></p>
     <p class="sub" id="paceFoot" style="margin:8px 0 0"></p>
-  </div>
+  </section>
+  <section class="sec alt" id="results-tab"><div class="sech"><h2>Every result</h2><p class="key">Newest first. United’s goals come first in every score.</p></div><ul class="fxlist" id="results"></ul></section>
+  <section class="sec" id="fixtures-tab"><div class="sech"><h2>Still to play</h2>
+      <div class="calbar"><label class="sr" for="calScope">Which games</label><select id="calScope"><option value="">Every game</option><option value="?comp=pl">Premier League</option><option value="?comp=europe">Europe</option><option value="?venue=home">Home games</option><option value="?venue=away">Away games</option></select><span id="calMenu"></span></div></div>
+      <ul class="fxlist" id="fixtures"></ul>
+      <p class="sub" style="margin:18px 0 0;max-width:75ch">A subscription updates itself: <span class="prov">Provisional</span> kick-offs move to the confirmed time when the TV picks are announced, and ticket ballot dates are included. A downloaded file is a one-off copy.</p></section>
 </div>
 <div data-tab="premier-league" id="premier-league"><div class="comp">
   <div class="sheet"><h2><img src="/manutd/assets/comps/premier-league.png" alt="" class="cmplogo">Table</h2><div id="pl"></div>
@@ -165,6 +172,13 @@
   (function(){var sc=document.getElementById("calScope"); function set(){document.getElementById("calMenu").innerHTML=MU.calMenu(null,{q:sc.value,dl:true})}
     sc.addEventListener("change",set); set()})();
   var ords=function(k){var s=["th","st","nd","rd"],v=k%100;return k+(s[(v-20)%10]||s[v]||s[0])};
+  // the page's own headline facts: the season's label, the record so far, and how the points compare with last season's
+  FX.then(function(j){var y=j.response&&j.response[0]&&j.response[0].league.season, D=(j.response||[]).filter(function(m){return !/riendl/.test(m.league.name)&&/^(FT|AET|PEN)$/.test(m.fixture.status.short)}), w=0,d=0,l=0,pts=0,k=0; if(!y)return;
+    document.getElementById("seasonT").textContent=y+"–"+String(y+1).slice(2); if(!D.length)return;
+    D.forEach(function(m){var h=m.teams.home.id===MU.TEAM, a=h?m.goals.home:m.goals.away, b=h?m.goals.away:m.goals.home, r=a>b?3:a===b?1:0; if(r===3)w++; else if(r)d++; else l++; if(m.league.name==="Premier League"){k++; pts+=r}});
+    document.getElementById("seasonL").textContent="Won "+w+", drew "+d+", lost "+l+" in all competitions.";
+    if(k)fetch("/manutd/history/pace.json").then(function(r){return r.json()}).then(function(P){var v=P[(y-1)+"-"+String(y).slice(2)], was=v&&v.run[k-1]?v.run[k-1][0]:null; if(was==null)return; var g=pts-was, n=Math.abs(g);
+      document.getElementById("paceT").textContent=g?n+(n===1?" point ":" points ")+(g<0?"down on last season":"up on last season"):"Level with last season"}).catch(function(){})}).catch(function(){});
   function tile(i,b,small,href){var t=document.getElementById("usTiles").children[i]; t.querySelector("b").innerHTML=href?'<a href="'+href+'">'+b+'</a>':b; t.querySelector(":scope>small").innerHTML=small}
   MU.api("standings").then(function(j){
     document.getElementById("pl").innerHTML=table(j.response[0].league.standings[0],{note:"Black bar: Champions League places · grey: Europa / Conference · red: relegation."});
@@ -268,7 +282,7 @@
     return fxRow(home,k,done,nm,m.league.name,home?"":m.fixture.venue.name,done?'<b class="sc">'+gf+'–'+ga+'</b>'+MU.form(res):MU.calMenu(MU.fixFor(opp.name,home,m.fixture.date),{icon:true,what:opp.name}))}
   // one row grammar for results and fixtures: date and kick-off together, opponent, competition crest with its label, score or calendar on the right
   function fxRow(home,k,done,name,comp,venue,right){var meta=['<span class="cm">'+MU.comp(comp,14)+MU.esc(comp)+'</span>']; if(venue)meta.push(MU.esc(venue));
-    return '<li class="'+(home?"home":"away")+'"><span class="d"><span>'+MU.fmtDate(k.ko)+'</span>'+(done?'':MU.fmtKO(k.ko)+MU.prov(k)+MU.confTag(k))+'</span><span class="o">'+name+'<small>'+meta.join(' · ')+'</small></span><span class="r">'+right+'</span></li>'}
+    return '<li class="'+(home?"home":"away")+(done===true&&/form"><b class="W"/.test(right)?" won":"")+'"><span class="d"><span>'+MU.fmtDate(k.ko)+'</span>'+(done?'':MU.fmtKO(k.ko)+MU.prov(k)+MU.confTag(k))+'</span><span class="o">'+name+'<small>'+meta.join(' · ')+'</small></span><span class="r">'+right+'</span></li>'}
   FX.then(function(j){
     var all=j.response.slice().sort(function(a,b){return a.fixture.timestamp-b.fixture.timestamp});
     var done=all.filter(function(m){return /FT|AET|PEN/.test(m.fixture.status.short)}).reverse();

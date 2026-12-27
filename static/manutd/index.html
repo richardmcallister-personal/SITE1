@@ -1,6 +1,6 @@
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Manchester United · Hub</title>
-<link rel="icon" href="/manutd/assets/favicon-32.png" type="image/png"><link rel="apple-touch-icon" href="/manutd/assets/apple-touch-icon.png"><link rel="manifest" href="/manutd/manifest.webmanifest"><meta name="theme-color" content="#da020e"><meta name="apple-mobile-web-app-title" content="Man Utd">
+<link rel="icon" href="/manutd/assets/favicon-32.png" type="image/png"><link rel="apple-touch-icon" href="/manutd/assets/apple-touch-icon.png"><link rel="manifest" href="/manutd/manifest.webmanifest"><meta name="theme-color" content="#0b1a2b"><meta name="apple-mobile-web-app-title" content="Man Utd">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/manutd/assets/splash/1290x2796.png">
 <link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/manutd/assets/splash/2796x1290.png">
@@ -44,168 +44,84 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/manutd/mu.css">
 <style>
-.alertRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap} .prefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 18px;margin:12px 0 0;font-size:14px} .prefs label{display:flex;gap:8px;align-items:center} .prefs input{width:16px;height:16px;accent-color:var(--red-ink)} #alertStatus{font-size:13px}
-/* hub layout: one column on phones (DOM order), three on desktop */
-.hub{display:grid;grid-template-columns:1fr;gap:0}
-.hub>.sheet{margin-top:12px}
-@media (min-width:900px){.hub{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px;align-items:start}
-  .hub .col{display:flex;flex-direction:column;min-width:0} .hub #alerts{grid-column:1/-1}
-  .lastrow .d{white-space:nowrap}}
-@media (max-width:899px){.hub .col,.hub .hubtop{display:contents} .hub{display:flex;flex-direction:column}
-  #matchSheet{order:1} #lastSheet{order:2} #tiles{order:3} #upSheet{order:4} #fiveSheet{order:5} #miniSheet{order:6} #msSheet{order:7} #otdSheet{order:8} #secSheet{order:9} #alerts{order:10}}
-/* 641-899 wide (iPad portrait, a foldable opened, big phones sideways): the desktop structure on two columns instead of
-   one stretched column. Top row next match | latest result; then the first two columns side by side; Explore full width. */
-@media (min-width:641px) and (max-width:899px){
-  .hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}
-  .hub .col{display:flex;flex-direction:column;min-width:0}
-  .hub .hubtop{display:grid;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
-  .hub .hubtop>.sheet{margin-top:12px}
-  .hub .col:has(#secSheet),.hub #alerts{grid-column:1/-1}
-}
-/* match card */
-.mc .k{font-family:var(--display);font-size:12px;letter-spacing:0;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px}
-.mc .pill{font-family:var(--body);font-size:11px;font-weight:600;letter-spacing:0;color:var(--muted);background:var(--tint);padding:3px 8px;border-radius:10px} .mc .pill.live{background:var(--red);color:#fff}
-.mc .vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:12px 0 8px}
-.mc .team{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600;text-align:center} .mc .team img{width:56px;height:56px;object-fit:contain;margin:0}
-.mc .score{font-family:var(--display);font-size:56px;line-height:1;letter-spacing:0;text-align:center} .mc .score small{display:block;font-family:var(--body);font-size:11px;color:var(--muted);letter-spacing:0;margin-top:4px}
-.mc .time{font-family:var(--display);font-size:36px;line-height:1;text-align:center} .mc .time small{display:block;font-family:var(--body);font-size:11px;color:var(--muted);margin-top:4px}
-.mc .line{font-size:13px;color:var(--muted);text-align:center;margin:0 0 12px}
-.mc .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px} .mc .acts .btn{text-align:center;padding:12px} .mc .acts .btn.ghost{background:transparent;color:var(--ink);padding:12px}
-.mc details{margin-top:12px;border-top:1px solid var(--rule);padding-top:8px} .mc summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--red-ink);list-style:none} .mc summary::-webkit-details-marker{display:none} .mc summary:after{content:" ›";}
-.preview h4,.preview h3{font-family:var(--head);font-weight:600;font-size:11px;letter-spacing:0;color:var(--muted);margin:10px 0 4px}
-.preview .h2h{display:flex;gap:6px;flex-wrap:wrap} .preview .h2h div{background:var(--tint);padding:8px 10px;text-align:center;min-width:64px;border-radius:8px} .preview .h2h b{display:block;font-family:var(--display);font-size:22px;line-height:1} .preview .h2h span{font-size:10px;letter-spacing:0;color:var(--muted)}
-.preview ul{list-style:none;margin:0;padding:0;font-size:13px} .preview li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid var(--rule)} .preview li small{color:var(--muted)}
-.preview .kit{display:flex;align-items:center;gap:10px} .preview .kit img{width:56px;height:56px;object-fit:contain;background:var(--tint);border-radius:6px}
-.preview .two{display:grid;grid-template-columns:1fr 1fr;gap:14px} @media (max-width:640px){.preview .two{grid-template-columns:1fr}}
-/* small tiles */
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px} .tile{background:var(--paper);border-radius:var(--radius);padding:12px 14px;display:flex;flex-direction:column;gap:3px;box-shadow:0 1px 0 rgba(0,0,0,.05)}
-.tile .k{font-family:var(--display);font-size:11px;letter-spacing:0;color:var(--muted)} .tile .v{font-size:15px;font-weight:600} .tile .s{font-size:13px;color:var(--muted)} .tile .t{font-size:11px;color:var(--muted)}
-/* compact table */
-table.mini{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums} table.mini th{font-family:var(--head);font-weight:600;font-size:10px;letter-spacing:0;color:var(--muted);text-align:left;padding:4px 6px} table.mini td{padding:7px 6px;border-top:1px solid var(--rule)} table.mini .n{text-align:right} table.mini tr.us td{background:var(--us);font-weight:700} table.mini td.pos{color:var(--muted)} table.mini tr.gap td{text-align:center;color:var(--muted);font-size:11px;padding:2px}
-table.mini tr.rel td:first-child{box-shadow:inset 3px 0 0 var(--red)}
-/* on this day + sections */
-.lastrow .d.otdy{font-family:var(--display);font-size:20px;color:var(--red-ink);min-width:56px}
-.secs{list-style:none;margin:0;padding:0} .secs li{border-top:1px solid var(--rule)} .secs li:first-child{border-top:0} .secs a{display:flex;align-items:center;gap:12px;padding:12px 0;color:var(--ink);text-decoration:none} .secs .ic{width:34px;height:34px;border-radius:8px;background:var(--us);color:var(--red-ink);display:flex;align-items:center;justify-content:center;flex:0 0 auto} .secs .ic svg{width:18px;height:18px} .secs b{display:block;font-size:15px} .secs small{font-size:12px;color:var(--muted)} .secs .ch{margin-left:auto;color:var(--muted)}
-h2.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border:0;padding:0;width:100%} h2.row a{font-family:var(--body);font-size:12px;color:var(--red-ink);text-decoration:none;letter-spacing:0;text-transform:none;font-weight:600}
-.lastrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--rule);font-size:14px} .lastrow .d{font-size:11px;color:var(--muted);min-width:56px} .lastrow .ha{font-size:10px;font-weight:700;color:var(--muted);background:var(--tint);padding:2px 5px;border-radius:3px} .lastrow .o{flex-grow:1;font-weight:600} .lastrow .o small{display:block;font-weight:400;color:var(--muted);font-size:11px} .lastrow .r{font-family:var(--display);font-size:18px;white-space:nowrap} .lastrow .r a{color:inherit;text-decoration:none} .lastrow .r small.tz{font-family:var(--body);font-size:10px} .lastrow .form{margin-left:2px}
-/* reserved space so cards fill in place instead of pushing the page down (CLS) */
-#matchSheet{min-height:480px} #tiles{min-height:180px;margin-top:12px} #miniSheet{min-height:350px} #otdSheet{min-height:380px} #lastSheet{min-height:300px} #fiveSheet{min-height:520px} #upSheet{min-height:310px} #msSheet{min-height:520px} #secSheet{min-height:1420px}
-@media (min-width:900px){#matchSheet{min-height:470px} #upSheet{min-height:575px} #lastSheet{min-height:340px} #fiveSheet{min-height:530px} #msSheet{min-height:530px} #otdSheet{min-height:390px} #miniSheet{min-height:360px} #secSheet{min-height:1470px}}
-
-/* fixture rows: date + kick-off together, competition crest with its label, calendar always on the right */
-.uprow{display:grid;grid-template-columns:78px 20px minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--rule)}
-.uprow .when{display:flex;flex-direction:column;line-height:1.15} .uprow .dt{font-size:13px;color:var(--muted);white-space:nowrap} .uprow .upko{font-size:22px;line-height:1.1;font-weight:400;color:var(--ink)} .uprow .tz{font-size:12px;color:var(--muted)}
-.uprow .ha{font-size:11px;font-weight:700;color:var(--muted);background:var(--tint);border-radius:4px;text-align:center;padding:2px 0}
-.uprow .o{font-weight:600;font-size:15px;min-width:0} .uprow .o a.on{color:var(--ink);text-decoration:none} .uprow .o a.on:hover{text-decoration:underline}
-.uprow .o small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px} .uprow .cm{display:inline-flex;align-items:center;gap:5px;vertical-align:middle} .uprow .cm img.comp{margin:0!important;display:inline-block!important}
-.calic{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:var(--ink);background:var(--tint)} .calic:hover{color:var(--red-ink)}
-@media (max-width:640px){#upcoming .uprow:nth-child(n+4){display:none}}
-#reportWrap{margin-bottom:4px;min-height:200px}
-/* milestones: three headlines, the rest on request */
-.msmore{background:none;border:0;padding:0;font:inherit;font-size:15px;cursor:pointer}
-details.msnote{margin-top:6px} details.msnote summary{cursor:pointer;font-size:13px;color:var(--muted);min-height:32px;display:flex;align-items:center} details.msnote p{margin:4px 0 0}
-/* Explore United */
-.xgroup{margin:4px 0 0} .xgroup h3{font-size:13px;color:var(--muted);font-weight:600;margin:16px 0 2px}
-.secs .th{width:44px;height:44px;border-radius:10px;object-fit:cover;background:var(--tint);flex:0 0 auto}
-.secs a{min-height:44px}
-/* last five: the same row as fixtures, score and result on the right */
-.uprow.done .dt{font-size:13px;font-weight:600;color:var(--muted)}
-.uprow .o .on{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none} .uprow .o .on img.crest{width:22px!important;height:22px!important;margin:0!important;flex:none}
-.uprow .o small{padding-left:0} .uprow .cm{gap:8px!important} .uprow .cm img.comp{margin:0 4px!important} .uprow .res{display:flex;align-items:center;gap:8px}
-.uprow .res a.sc{font-family:var(--score);font-size:22px;color:var(--ink);text-decoration:none;min-width:44px;text-align:right}
-
-/* desktop: the next match leads, two-thirds wide; the latest score and one-line recap sit beside it */
-@media (min-width:900px){
-  .hubtop{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:stretch}
-  .hubtop>.sheet{margin-top:12px}
-  .hubtop #matchSheet{padding:28px 32px}
-  .hubtop .mc .vs{margin:22px 0 16px;gap:24px} .hubtop .mc .team{font-size:17px;gap:10px} .hubtop .mc .team img{width:96px;height:96px}
-  .hubtop .mc .time{font-size:72px} .hubtop .mc .score{font-size:84px} .hubtop .mc .time small,.hubtop .mc .score small{font-size:13px}
-  .hubtop .mc .line{font-size:15px;margin-bottom:18px} .hubtop .mc .acts{max-width:520px;margin:0 auto}
-}
-/* the hub keeps the score and recap; the timeline, ratings, photo and highlights live in the match centre */
-#lastSheet .report .rph,#lastSheet .report .rg,#lastSheet .report .rhl{display:none}
-#alerts.folded{padding-top:16px;padding-bottom:16px} #alerts.folded h2{margin:0}
-/* next match: head-to-head bar and both sides' league form */
-.mcx{border-top:1px solid var(--rule);margin:0 0 14px;padding-top:12px;display:grid;gap:12px;font-size:13px}
-.mcx .hk{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:600;margin-bottom:6px} .mcx .hk small{font-weight:400;color:var(--muted);font-size:12px}
-.mcx .bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--tint)} .mcx .bar i{display:block;height:100%}
-.mcx i.w{background:var(--red)} .mcx i.d{background:var(--draw)} .mcx i.l{background:var(--ink)}
-.mcx .lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;color:var(--muted);font-size:12px} .mcx .lg span{display:inline-flex;align-items:center;gap:5px} .mcx .lg i{width:9px;height:9px;border-radius:2px;display:inline-block} .mcx .lg b{color:var(--ink);font-variant-numeric:tabular-nums}
-.mcx .fm{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center} .mcx .fm .fk{grid-column:1/-1;font-weight:600} .mcx .fm .ft{color:var(--muted);font-size:12px;min-width:64px}
-@media (min-width:900px){.hubtop .mcx{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;max-width:640px;margin:0 auto 18px}}
-/* table: the context line as a note */
-#pace:not(:empty){background:var(--tint);border-radius:10px;padding:10px 12px;color:var(--ink);font-size:13px;line-height:1.4;box-shadow:inset 3px 0 0 var(--red)}
-/* milestones: progress to the round number */
-.ms .msbar{display:block;height:6px;border-radius:3px;background:var(--tint);margin-top:8px;overflow:hidden} .ms .msbar i{display:block;height:100%;background:var(--red);border-radius:3px}
-.ms .msnum{display:flex;justify-content:space-between;font-size:11px;font-weight:400;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
-/* Explore: filter by section */
-.xfilt{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
-.xfilt button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-.xfilt button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.xfilt button:focus-visible{outline:2px solid var(--red-ink);outline-offset:2px}
-#secSheet.filtered{min-height:0!important} .xgroup[hidden]{display:none}
+/* opening: the next match over the ground at dusk, its facts on the night band below */
+.hero{min-height:clamp(440px,54vw,min(800px,82vh))} .hero>img{object-position:50% 30%}
+@media (max-width:640px){.hero{min-height:clamp(380px,56svh,480px)} .hero>img{object-position:30% 0}}
+.mcard{background:var(--night);color:#fff;padding:26px max(var(--px),calc(50% - 664px)) 30px}
+.facts4{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:flex-start;margin:0} .facts4>div{flex:0 1 auto} .facts4 dt{font-size:15px;color:var(--mist)} .facts4 dd{margin:4px 0 0;font-size:20px;font-weight:650;line-height:1.25}
+.facts4 .prov{margin-left:8px} .mcard .acts{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto} .mcard .row{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center}
+.mcard .btn{min-height:50px;font-size:16px;padding:0 24px} .mcard .btn.lt{background:#fff;color:#14171a} .mcard .calmenu .calic{width:50px;height:50px;border-radius:6px;background:transparent;color:#fff;box-shadow:inset 0 0 0 2px var(--night-rule)} .mcard .calmenu .calic:hover{box-shadow:inset 0 0 0 2px #fff;color:#fff}
+.mcard .goals{margin:0;font-size:18px;line-height:1.5;flex:1 1 320px}
+.mcard details.pv{margin-top:18px;border-top:1px solid var(--night-rule)} .mcard details.pv>summary{cursor:pointer;min-height:48px;display:inline-flex;align-items:center;font-weight:650;list-style:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px} .mcard details.pv>summary::-webkit-details-marker{display:none}
+.preview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px;padding:8px 0 6px;font-size:16px} @media (max-width:899px){.preview{grid-template-columns:minmax(0,1fr)}}
+.preview h3{color:#fff;font-size:17px;font-weight:700;margin:0 0 8px} .preview ul{list-style:none;margin:0;padding:0} .preview li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--night-rule)} .preview small,.preview .sub{color:var(--mist);font-size:14px} .preview a{color:#fff} .preview .kit{display:flex;gap:14px;align-items:center;margin-top:14px} .preview .kit img{width:84px;height:84px;object-fit:contain}
+@media (max-width:640px){.facts4{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:18px 20px} .facts4>div{min-width:0} .facts4 dd{font-size:18px} .mcard .row{flex-direction:column;align-items:flex-start} .mcard .goals{flex:none} .mcard .acts{order:-1;width:100%;margin:0} .mcard .acts .btn{flex:1 1 0;padding:0 12px}}
+/* the season, one column a game: scored above the line in red, conceded below it in grey */
+.bars{display:flex;gap:clamp(3px,.7vw,10px);margin:0;padding:0;list-style:none;--u:clamp(13px,2.1vw,30px)} .bars li{flex:1 1 0;min-width:0;max-width:64px}
+.bars a{display:block;border-radius:2px;color:var(--ink)} .bars .up,.bars .dn{display:flex} .bars .up{align-items:flex-end;height:calc(var(--u)*var(--mu))} .bars .dn{height:calc(var(--u)*var(--md));margin-top:4px;align-items:flex-start}
+.bars i{display:block;width:100%;min-height:2px;background:var(--steel)} .bars .up i.s{background:var(--red)} .bars a:hover i,.bars a:focus-visible i,.bars a.on i{filter:brightness(.8)} .bars a.on{box-shadow:0 5px 0 -1px var(--ink)}
+.bars img.crest{display:block!important;width:24px!important;height:24px!important;margin:12px auto 0!important}
+.barsub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 32px;margin-top:20px} .barread{margin:0;font-size:18px;min-height:44px;display:flex;align-items:center;gap:10px;flex-wrap:wrap} .barread a{color:var(--ink)}
+@media (max-width:899px){.bars img.crest{display:none!important}}
+.season .key{max-width:44ch;margin:0;color:var(--muted)} .pts{font-size:clamp(19px,1.7vw,24px);line-height:1.4;margin:24px 0 0;max-width:none}
+/* last match, table, team news */
+.last .report .rph,.last .report .rg,.last .report .rhl{display:none} .last .report .sbs b{font-size:clamp(64px,8vw,96px)} .last .report .sent{max-width:52ch;margin-inline:auto;font-size:17px;line-height:1.5}
+.last h2.big{margin-bottom:24px} .last .duo>div{min-width:0}
+table.mini{width:100%;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums} table.mini th{font-size:14px;font-weight:600;color:var(--muted);text-align:left;padding:4px 8px} table.mini td{padding:11px 8px;border-top:1px solid var(--rule)} table.mini .n{text-align:right} table.mini tr.us td{font-weight:750} table.mini .gap td{padding:0;height:8px;font-size:0} table.mini a{color:inherit;text-decoration:none} table.mini a:hover{text-decoration:underline}
+.news{margin-top:28px} .news h3{font-size:19px;font-weight:700;color:var(--ink);margin:0 0 6px} .news p{margin:0;max-width:60ch}
+/* next up */
+.nx{list-style:none;margin:0;padding:0} .nx li{display:grid;grid-template-columns:118px 150px 48px minmax(0,1.2fr) minmax(0,1fr) 200px 48px;align-items:center;gap:18px;padding:12px 0;border-top:1px solid var(--rule);color:var(--muted);font-size:16px} .nx .ko{font-family:var(--cond);font-size:36px;line-height:1;color:var(--ink)} .nx .ko small{display:block;font-family:var(--body);font-size:13px;color:var(--muted);margin-top:4px}
+.nx img.crest{width:42px!important;height:42px!important;margin:0!important} .nx .st{text-align:right} .nx .nm{font-size:22px;font-weight:650;color:var(--ink);text-decoration:none;line-height:1.2} a.nm:hover{text-decoration:underline;text-underline-offset:5px} .nx .seat{font-weight:650;color:var(--ink);text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px} .nx .da .prov{margin:4px 0 0;display:table}
+@media (max-width:899px){.nx li{grid-template-columns:42px minmax(0,1fr) auto 44px;gap:2px 14px;grid-template-areas:"c n k m" "c d k m" "c s k m"} .nx .cr{grid-area:c} .nx .nm{grid-area:n;font-size:19px} .nx .da{grid-area:d;font-size:15px} .nx .co{display:none} .nx .st{grid-area:s;font-size:15px;text-align:left} .nx .st:empty{display:none} .nx .ko{grid-area:k;font-size:28px;text-align:right} .nx .cal{grid-area:m} .nx .seat{min-height:36px}}
+/* a landmark coming up */
+.mark{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--paper)} .mark>img{width:100%;height:100%;min-height:560px;object-fit:cover;object-position:50% 78%} .mark .tx{padding:var(--gap) max(var(--px),calc(50vw - 664px)) var(--gap) clamp(28px,5vw,72px);align-self:center;min-width:0}
+@media (max-width:899px){.mark{grid-template-columns:minmax(0,1fr)} .mark>img{min-height:0;height:440px} .mark .tx{padding:36px var(--px) var(--gap)}}
+.mark .ms{margin-top:24px} .msmore{min-height:44px} details.msnote summary{cursor:pointer;font-size:15px;color:var(--muted);min-height:44px;display:flex;align-items:center} .ms .msbar{display:block;height:6px;background:var(--tint);margin-top:8px} .ms .msbar i{display:block;height:100%;background:var(--ink)} .ms .msnum{display:flex;justify-content:space-between;font-size:13px;font-weight:400;color:var(--muted);margin-top:3px}
+/* on this day */
+.otd2{display:flex;flex-wrap:wrap;gap:36px 72px;margin-top:40px} .otd2 a{flex:1 1 260px;color:#fff;text-decoration:none} .otd2 b{display:block;font-family:var(--cond);font-size:clamp(84px,9.5vw,132px);line-height:.95} .otd2 strong{display:block;font-size:20px;margin-top:10px} .otd2 span{display:block;color:var(--mist);font-size:17px;line-height:1.45;max-width:44ch} .otd2 a:hover strong{text-decoration:underline;text-underline-offset:5px}
+.otdall{margin-top:28px} .otdall summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-weight:650;list-style:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px} .otdall summary::-webkit-details-marker{display:none} .otdall ul{list-style:none;margin:10px 0 0;padding:0;columns:2;column-gap:72px} .otdall li{break-inside:avoid;border-top:1px solid var(--night-rule)} .otdall a{display:flex;gap:14px;align-items:baseline;padding:10px 0;color:#fff;text-decoration:none} .otdall a:hover{text-decoration:underline} .otdall time{color:var(--mist);min-width:44px} .otdall b{margin-left:auto;font-family:var(--cond);font-size:22px} @media (max-width:899px){.otdall ul{columns:1}}
+/* photographs */
+.shots{display:grid;grid-template-columns:2.1fr 1fr;gap:24px} .shots figure{margin:0;min-width:0} .shots img{display:block;width:100%;height:clamp(300px,37vw,520px);object-fit:cover} .shots figcaption{margin-top:10px;font-size:16px;color:var(--muted)} .shots figcaption a{color:inherit;text-underline-offset:4px} @media (max-width:640px){.shots{grid-template-columns:minmax(0,1fr)} .shots figure+figure img{height:400px}}
+/* alerts */
+.alertRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:22px} .prefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 28px;margin:16px 0 0} .prefs label{display:flex;gap:10px;align-items:center;min-height:44px} .prefs input{width:20px;height:20px;accent-color:var(--red)} .prefs[hidden]{display:none}
+.wait{color:var(--muted)}
 </style><!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QZZVNDNYN9"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:'AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE,IS,LI,NO,GB,CH'.split(',')});try{var c=localStorage.getItem('mu:consent');if(c)gtag('consent','update',{analytics_storage:c==='granted'?'granted':'denied'})}catch(e){}gtag('js',new Date());gtag('config','G-QZZVNDNYN9');</script>
 <!--ld--><meta name="description" content="An independent Manchester United supporters' hub: next match with kick-off in your time zone, live scores, team news, the table, results and 140 seasons of club history.">
 <script type="application/ld+json" id="ld-site">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://manutd.wiki/#website","url":"https://manutd.wiki/","name":"manutd.wiki","description":"An independent Manchester United supporters' hub (not affiliated with the club).","inLanguage":["en","ga","es","fr","de","sv","da"],"about":{"@id":"https://manutd.wiki/#team"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://manutd.wiki/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"SportsTeam","@id":"https://manutd.wiki/#team","name":"Manchester United","alternateName":["Manchester United F.C.","Man Utd"],"sport":"Association football","foundingDate":"1878","url":"https://www.manutd.com/","location":{"@type":"StadiumOrArena","name":"Old Trafford","address":"Sir Matt Busby Way, Old Trafford, Manchester M16 0RA, United Kingdom"},"sameAs":["https://en.wikipedia.org/wiki/Manchester_United_F.C.","https://www.wikidata.org/wiki/Q18656"]},{"@type":"WebPage","@id":"https://manutd.wiki/#page","url":"https://manutd.wiki/","name":"Manchester United hub","description":"An independent Manchester United supporters' hub: next match with kick-off in your time zone, live scores, team news, the table, results and 140 seasons of club history.","isPartOf":{"@id":"https://manutd.wiki/#website"},"about":{"@id":"https://manutd.wiki/#team"},"inLanguage":"en"}]}</script><!--/ld-->
-</head><body><a class="skip" href="#main-content">Skip to main content</a><div class="wrap">
-<header class="mu">
-  <a class="brand" href="/manutd/"><img src="/manutd/assets/crest-88.webp" srcset="/manutd/assets/crest-44.webp 44w, /manutd/assets/crest-88.webp 88w, /manutd/assets/crest-132.webp 132w" sizes="44px" alt="Manchester United crest" width="44" height="45" decoding="async"><h1><small id="eyebrow">Season 2026/27</small>Manchester<br>United</h1></a>
-  <div class="from">Club hub<span id="fromSub">Today</span></div>
-</header>
+</head><body class="fl over"><a class="skip" href="#main-content">Skip to main content</a><div class="wrap">
+<header class="mu"><a class="brand" href="/manutd/"><img src="/manutd/assets/crest-88.webp" srcset="/manutd/assets/crest-44.webp 44w, /manutd/assets/crest-88.webp 88w, /manutd/assets/crest-132.webp 132w" sizes="44px" alt="Manchester United crest" width="44" height="45" decoding="async"><span class="bname" translate="no">manutd.wiki</span></a></header>
 <nav class="munav" aria-label="Sections"></nav>
 
-<main class="hub" id="main-content" tabindex="-1">
-  <div class="hubtop">
-  <div class="sheet mc" id="matchSheet"><div class="k">Next match</div><div class="line">Loading…</div></div>
-  <div class="sheet" id="lastSheet"><h2 class="row">Latest result <a href="/manutd/season/">All results →</a></h2><div id="reportWrap"><div id="report"></div></div></div>
-  </div>
-  <div class="col">
-  <div class="tiles" id="tiles">
-      <div class="tile" id="tileNews"><span class="k">Team news</span><span class="v">—</span><span class="s"></span><span class="t"></span></div>
-      <div class="tile" id="tileTable"><span class="k">Table</span><span class="v">—</span><span class="s"></span><span class="t"></span></div>
-    </div>
-  <div class="sheet" id="upSheet"><h2 class="row">Coming up <a href="/manutd/season/#fixtures">All fixtures →</a></h2><div id="upcoming"></div></div>
-  <div class="sheet" id="miniSheet" aria-busy="true"><h2 class="row">Premier League <a href="/manutd/season/#premier-league">Full table →</a></h2><div id="mini"><p class="sub">Loading the table…</p></div><p class="sub" id="pace" style="margin:8px 0 0"></p></div>
-  </div>
-  <div class="col">
-  <div class="sheet" id="fiveSheet"><h2 class="row">Last five <a href="/manutd/season/">All results →</a></h2><div id="last"></div></div>
-  <div class="sheet" id="msSheet" aria-busy="true"><h2 class="row">Milestone watch <a href="/manutd/history/records/">Records →</a></h2><div class="msbody"><p class="sub">Checking the numbers…</p></div></div>
-  <div class="sheet" id="otdSheet"><h2 class="row">On this day <a href="/manutd/history/">History →</a></h2><p class="sub" id="otdNote" style="margin:0 0 6px"></p><div id="otd"></div></div>
-  </div>
-  <div class="col">
-  <div class="sheet" id="secSheet"><a id="more"></a><h2 class="row">Explore United</h2>
-    <div class="xfilt" role="group" aria-label="Explore by section"><button type="button" aria-pressed="true" data-x="">All</button><button type="button" aria-pressed="false" data-x="m">Matchday</button><button type="button" aria-pressed="false" data-x="p">Players</button><button type="button" aria-pressed="false" data-x="h">History</button></div>
-    <div class="xgroup" data-x="m"><h3>Matchday</h3><ul class="secs">
-      <li><a href="/manutd/news/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></span><span><b>News briefing</b><small>Each story once, morning and evening</small></span><span class="ch">›</span></a></li>
-      <li><a href="/manutd/trips/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span><b>Plan a trip</b><small>Flights, hotels and prices for every fixture</small></span><span class="ch">›</span></a></li>
-      <li><a href="/manutd/grounds/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b>Away ground guides</b><small>17 away days: getting there, the away end, getting home</small></span><span class="ch">›</span></a></li>
-      <li><a href="/manutd/links/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span><b>Official sites and tickets</b><small>Club, tickets, travel and fan links</small></span><span class="ch">›</span></a></li>
-    </ul></div>
-    <div class="xgroup" data-x="p"><h3>Players</h3><ul class="secs">
-      <li><a href="/manutd/squad/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span><b>Squad, availability and team picker</b><small>Who's fit, who's out, this season's numbers</small></span><span class="ch">›</span></a></li>
-      <li><a href="/manutd/youth/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 9l7-6 7 6M5 15l7 6 7-6"/></svg></span><span><b>Academy and loans</b><small>Loan watch and the route to a debut</small></span><span class="ch">›</span></a></li>
-      <li><a href="/manutd/numbers/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14M7 4v16M17 4v16"/></svg></span><span><b>Who wore this number?</b><small>Every holder since 1993, and 1–11 at the finals</small></span><span class="ch">›</span></a></li>
-    </ul></div>
-    <div class="xgroup" data-x="h"><h3>History</h3><ul class="secs">
-      <li><a href="/manutd/history/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Seasons, players and records</b><small>140 seasons, 770 players, 33 managers</small></span><span class="ch">›</span></a></li>
-      <li><a href="/manutd/find/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11h5M11 8.5v5"/></svg></span><span><b>Find that match from what you remember</b><small>Any game since 1886: a scorer, the opponent, roughly when</small></span><span class="ch">›</span></a></li>
-      <li><a href="/manutd/kits/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4 4 7l2 4 2-1v10h8V10l2 1 2-4-4-3a4 4 0 0 1-8 0Z"/></svg></span><span><b>Shirt museum: every kit since 1878</b><small>445 shirts, and your own collection</small></span><span class="ch">›</span></a></li>
-      <li><a href="/manutd/rivalry/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4 4 20"/></svg></span><span><b>Rivalries: the record against each</b><small>Liverpool, City, Leeds, Arsenal, Chelsea</small></span><span class="ch">›</span></a></li>
-      <li><a href="/manutd/comebacks/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a8 8 0 1 0 2-5.3M4 4v5h5"/></svg></span><span><b>Comeback collection</b><small>Something to watch after a bad day</small></span><span class="ch">›</span></a></li>
-      <li><a href="/manutd/highlights/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span><span><b>Highlights</b><small>The key match of every trophy season</small></span><span class="ch">›</span></a></li>
-      <li><a href="/manutd/where/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/><circle cx="5" cy="12" r="1.5"/></svg></span><span><b>Where did they go?</b><small>Former players and managers after United</small></span><span class="ch">›</span></a></li>
-      <li><a href="/manutd/shelf/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4zM9 5v14M4 10h16"/></svg></span><span><b>Bookshelf and watchlist</b><small>Books, documentaries, films and podcasts by era</small></span><span class="ch">›</span></a></li>
-      <li><a href="/manutd/ask/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M9 9h6M9 12h4"/></svg></span><span><b>Ask the archive</b><small>A question, answered from 140 seasons of data</small></span><span class="ch">›</span></a></li>
-    </ul></div>
-  </div>
-  </div>
-  <div class="sheet" id="alerts">
-    <h2 class="row">Match alerts <button class="tlink" id="alertFold" type="button" aria-expanded="true" aria-controls="alertBody">Hide</button></h2>
-    <div id="alertBody">
-    <p class="sub" id="alertNote" style="margin:0 0 10px">Team news an hour before kick-off, every goal as it goes in, half-time and the final score; kick-off changes and ticket deadlines between games — pushed to this device. Prefer a calendar? <a href="/manutd/season/#united">Subscribe on the Season page</a>.</p>
+<main id="main-content" tabindex="-1">
+  <section class="hero"><img src="/manutd/photos/brentford-2026-dusk.webp" alt="Old Trafford under floodlights at dusk, seen from the corner flag" width="1200" height="871" fetchpriority="high"><div class="ht"><h1 id="heroT"><span>Manchester United</span></h1></div></section>
+  <section class="mcard" id="matchSheet" aria-label="Next match"><p class="goals">Loading…</p></section>
+
+  <section class="sec season" id="seasonSec" aria-busy="true"><div class="sech"><h2 id="winsT">This season</h2><p class="key">Goals scored in red above the line, goals conceded in grey below it. One column a game, first to latest.</p></div>
+    <ol class="bars" id="bars"></ol><div class="barsub"><p class="barread" id="barRead" aria-live="polite"><span class="wait">Loading the season…</span></p><a class="more" href="/manutd/season/">The season so far</a></div><p class="pts" id="pts"></p></section>
+
+  <section class="sec alt last" id="lastSheet"><div class="duo"><div><h2 class="big">Latest result</h2><div id="reportWrap"><div id="report"><p class="wait">Loading the last match…</p></div></div></div>
+    <div><h2 class="big" id="tableT">Table</h2><div id="mini"><p class="wait">Loading the table…</p></div><p class="sub" id="pace"></p><a class="more" href="/manutd/season/#premier-league">Full table</a>
+    <div class="news" id="tileNews"><h3>Team news</h3><p class="v"></p><p class="sub s"></p><p class="sub t"></p></div></div></div></section>
+
+  <section class="sec" id="upSheet"><div class="sech"><h2>Next up</h2><span id="calAll"></span></div><ul class="nx" id="upcoming"></ul><p class="sub" id="seatNote"></p></section>
+
+  <section class="mark" id="msSheet"><img id="msPic" src="/manutd/photos/lyon-2025-free-kick.webp" alt="United players standing over a free kick at Old Trafford" width="900" height="1200" loading="lazy" decoding="async"><div class="tx"><h2 class="big" id="msT">Landmarks in reach</h2><p class="lede" id="msL"></p><div class="msbody"><p class="wait">Checking the numbers…</p></div><a class="more" href="/manutd/history/records/">All records</a></div></section>
+
+  <section class="sec night" id="otdSheet"><h2 id="otdT">On this day</h2><p class="lede" id="otdNote"></p><div class="otd2" id="otd"></div><details class="otdall" id="otdAll" hidden><summary>Every game on this date</summary><ul></ul></details></section>
+
+  <section class="sec"><div class="sech"><h2>From the stands</h2></div><div class="shots">
+    <figure><img src="/manutd/photos/brentford-2026-stretford-end.webp" alt="The Stretford End full of flags before kick-off" width="1200" height="900" loading="lazy" decoding="async"><figcaption><a href="/manutd/match/?id=1379305">The Stretford End before Brentford, April 2026</a></figcaption></figure>
+    <figure><img src="/manutd/photos/lyon-2025-tifo.webp" alt="A tall banner in front of the Sir Alex Ferguson Stand before kick-off" width="900" height="1200" loading="lazy" decoding="async"><figcaption><a href="/manutd/match/?id=1361283">Before the 5–4 against Lyon, April 2025</a></figcaption></figure></div></section>
+
+  <section class="sec alt"><h2>Find any United match</h2><p class="lede">Every competitive game since 1886. Say what you remember.</p>
+    <form class="findf" action="/manutd/find/" method="get"><label>A scorer, an opponent, roughly when<input type="search" name="q" placeholder="Solskjær Liverpool FA Cup" autocomplete="off" enterkeyhint="search"></label><button class="btn" type="submit">Find it</button></form></section>
+
+  <section class="sec"><div class="sech"><h2><span id="kitN">445</span> shirts since 1878</h2><a class="more" href="/manutd/kits/">Open the shirt museum</a></div><ul class="shirts"><li><a href="/manutd/kits/?k=2026-27-home"><img src="/manutd/assets/kits/thumbs/2026-27-home.webp" alt="" width="132" height="132" loading="lazy" decoding="async">2026</a></li><li><a href="/manutd/kits/?k=2012-13-home"><img src="/manutd/assets/kits/thumbs/2012-13-home.webp" alt="" width="132" height="132" loading="lazy" decoding="async">2012</a></li><li><a href="/manutd/kits/?k=2007-08-home"><img src="/manutd/assets/kits/thumbs/2007-08-home.webp" alt="" width="132" height="132" loading="lazy" decoding="async">2007</a></li><li><a href="/manutd/kits/?k=1998-99-home"><img src="/manutd/assets/kits/thumbs/1998-99-home.webp" alt="" width="132" height="132" loading="lazy" decoding="async">1998</a></li><li><a href="/manutd/kits/?k=1992-93-home"><img src="/manutd/assets/kits/thumbs/1992-93-home.webp" alt="" width="132" height="132" loading="lazy" decoding="async">1992</a></li><li><a href="/manutd/kits/?k=1982-83-home"><img src="/manutd/assets/kits/thumbs/1982-83-home.webp" alt="" width="132" height="132" loading="lazy" decoding="async">1982</a></li><li><a href="/manutd/kits/?k=1976-77-home"><img src="/manutd/assets/kits/thumbs/1976-77-home.webp" alt="" width="132" height="132" loading="lazy" decoding="async">1976</a></li><li><a href="/manutd/kits/?k=1967-68-home"><img src="/manutd/assets/kits/thumbs/1967-68-home.webp" alt="" width="132" height="132" loading="lazy" decoding="async">1967</a></li><li><a href="/manutd/kits/?k=1957-58-home"><img src="/manutd/assets/kits/thumbs/1957-58-home.webp" alt="" width="132" height="132" loading="lazy" decoding="async">1957</a></li><li><a href="/manutd/kits/?k=1909-10-home"><img src="/manutd/assets/kits/thumbs/1909-10-home.webp" alt="" width="132" height="132" loading="lazy" decoding="async">1909</a></li><li><a href="/manutd/kits/?k=1878-80-home"><img src="/manutd/assets/kits/thumbs/1878-80-home.webp" alt="" width="132" height="132" loading="lazy" decoding="async">1878</a></li></ul></section>
+
+  <section class="sec alt" id="alerts"><div class="sech"><h2>Match alerts</h2><button class="more" id="alertFold" type="button" aria-expanded="true" aria-controls="alertBody">Hide</button></div><div id="alertBody">
+    <p class="lede" id="alertNote">Team news an hour before kick-off, every goal as it goes in, half-time and the final score. Between games, kick-off changes and ticket deadlines. Prefer a calendar? <a href="/manutd/season/#united">Subscribe on the Season page</a>.</p>
     <div class="alertRow"><button class="btn red" id="alertBtn" type="button">Turn on alerts</button><button class="btn ghost" id="alertTest" type="button" hidden>Send a test</button><span id="alertStatus" class="sub"></span></div>
     <div class="prefs" id="alertPrefs" hidden>
       <label><input type="checkbox" data-p="kickoff" checked> Kick-off reminder, an hour before</label>
@@ -216,8 +132,7 @@ details.msnote{margin-top:6px} details.msnote summary{cursor:pointer;font-size:1
       <label><input type="checkbox" data-p="tickets" checked> Ticket sales and ballots: when they open, and a day before they close</label>
     </div>
     <p class="sub" id="alertHint" style="margin:8px 0 0" hidden></p>
-    </div>
-  </div>
+  </div></section>
 </main>
 
 <footer class="mu">Fixture dates from tickets.manutd.com (home) and the TV-selected lists (away) on 29 Oct 2026. Live table, results and form from API-Football via this site's own Worker; nothing is fetched from the user's browser except this site and flag images.</footer>
@@ -256,110 +171,134 @@ details.msnote{margin-top:6px} details.msnote summary{cursor:pointer;font-size:1
 <script>
 (function(){
   MU.nav("Hub");
-  var $=function(i){return document.getElementById(i)}, now=new Date(), fx=window.MU_FIXTURES, next=null;
+  var $=function(i){return document.getElementById(i)}, esc=MU.esc, now=new Date(), fx=window.MU_FIXTURES, next=null;
   for(var i=0;i<fx.length;i++){if(new Date(fx[i].ko)>now){next=fx[i];break}}
+  var LIVE=/^(1H|HT|2H|ET|P|BT|LIVE)$/, DONE=/^(FT|AET|PEN)$/;
   function ord(n){return n+(["th","st","nd","rd"][n%10>3||Math.floor(n%100/10)===1?0:n%10])}
-  function when(iso){var ms=new Date(iso)-new Date(), d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5); if(ms<0)return "Now"; if(d===0)return h<1?"In "+Math.max(1,Math.floor(ms/6e4))+" min":"Today · in "+h+"h"; if(d===1)return "Tomorrow"; return "In "+d+" days"}
-  // ---- The match card: upcoming (fixture file), live or just finished (feed)
+  function dayKey(d){return new Date(d).toLocaleDateString("en-CA",{timeZone:MU.TZ})}
+  function dayDiff(iso){return Math.round((Date.parse(dayKey(iso))-Date.parse(dayKey(new Date())))/864e5)}
+  function side(m){var h=m.teams.home.id===MU.TEAM; return {h:h,opp:h?m.teams.away:m.teams.home,gf:h?m.goals.home:m.goals.away,ga:h?m.goals.away:m.goals.home}}
+  function crestOr(t,n){return MU.crest(t.name,n)||(t.logo?'<img class="crest" src="'+esc(t.logo)+'" alt="" width="'+n+'" height="'+n+'">':'')}
+  function until(iso){var ms=new Date(iso)-new Date(), d=dayDiff(iso), h=Math.floor(ms/36e5); if(ms<0)return "Now"; if(h<1)return "In "+Math.max(1,Math.floor(ms/6e4))+" min"; if(d===0)return "In "+h+(h===1?" hour":" hours"); return d===1?"Tomorrow":"In "+d+" days"}
+  // ---- The opening headline: always this match, in words
+  function headline(a,b){$("heroT").innerHTML='<span>'+esc(a)+'</span> <span>'+esc(b)+'</span>'}
+  function whenWords(iso){var d=dayDiff(iso), t=MU.fmtLocal(iso).replace(/<[^>]+>/g,""); if(d<=0)return t+" today"; if(d===1)return t+" tomorrow";
+    if(d<7)return t+" on "+new Date(iso).toLocaleDateString("en-GB",{weekday:"long",timeZone:MU.TZ}); return new Date(iso).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:MU.TZ}).replace(",","")}
+  function fact(k,v,id){return '<div'+(id?' id="'+id+'"':'')+'><dt>'+k+'</dt><dd>'+v+'</dd></div>'}
+  // ---- The band under it: upcoming (fixture file), live or just finished (feed)
   function cardUpcoming(f){
-    $("matchSheet").innerHTML='<div class="k"><span>Next · '+MU.esc(f.comp)+'</span><span class="pill" id="pill">'+when(f.ko)+'</span></div>'+
-      '<div class="vs"><div class="team">'+MU.crest(f.home?"Manchester United":f.opp,56)+(f.home?"United":MU.esc(f.opp))+'</div><div class="time">'+MU.fmtLocal(f.ko)+'<small>'+(MU.IN_UK?"UK":MU.fmtKO(f.ko,true).replace(/<[^>]+>/g," ").replace(/^\S+\s+/,""))+MU.prov(f)+'</small></div><div class="team">'+MU.crest(f.home?f.opp:"Manchester United",56)+(f.home?MU.esc(f.opp):"United")+'</div></div>'+
-      '<p class="line">'+MU.fmtDate(f.ko,{weekday:"long",year:undefined})+' · '+MU.esc(f.venue)+'</p>'+
-      '<div class="mcx" id="mcx" hidden></div><div class="acts"><a class="btn" id="mcBtn" href="/manutd/season/">Match centre</a><a class="btn ghost" href="/manutd/trips/">'+(f.home?"Plan the day":"Plan the trip")+'</a></div>'+
-      '<details><summary>Match preview</summary><div class="preview" id="preview"></div></details>';
-    setInterval(function(){var p=$("pill"); if(p)p.textContent=when(f.ko)},30000);
+    headline(MU.short(f.opp)+(f.home?" at home,":" away,"),whenWords(f.ko));
+    $("matchSheet").innerHTML='<div class="row"><dl class="facts4">'+
+      fact("Kick-off",'<span id="pill">'+until(f.ko)+'</span>'+MU.prov(f))+
+      fact(MU.IN_UK?"Ground":"UK time",(MU.IN_UK?"":MU.fmtUK(f.ko).replace(/<[^>]+>/g,"")+", ")+esc(f.venue))+fact("Competition",esc(f.comp))+
+      '<div id="fh2h" hidden></div><div id="flast" hidden></div></dl>'+
+      '<div class="acts"><a class="btn" id="mcBtn" href="/manutd/season/">Match centre</a><a class="btn lt" href="/manutd/trips/">'+(f.home?"Plan the day":"Plan the trip")+'</a>'+MU.calMenu(f,{icon:true,what:f.opp})+'</div></div>'+
+      '<details class="pv"><summary>Match preview</summary><div class="preview" id="preview"><p class="sub">Loading…</p></div></details>';
+    setInterval(function(){var p=$("pill"); if(p)p.textContent=until(f.ko)},30000);
   }
-  function cardLive(m,f){ // m: feed fixture with events (may be null events)
-    var home=m.teams.home.id===MU.TEAM, st=m.fixture.status, live=/1H|HT|2H|ET|P|BT|LIVE/.test(st.short), done=/FT|AET|PEN/.test(st.short);
-    var sc=MU.goalEvents(f).filter(function(e){return e.ok}), us=sc.filter(function(e){return e.team.id===MU.TEAM}), them=sc.filter(function(e){return e.team.id!==MU.TEAM});
-    var line=function(list){return list.map(function(e){return e.player.name.split(" ").pop()+" "+e.time.elapsed+(e.time.extra?"+"+e.time.extra:"")+"'"+(e.detail==="Penalty"?" pen":e.detail==="Own Goal"?" og":"")}).join(", ")};
-    $("matchSheet").innerHTML='<div class="k"><span>'+(live?"Live":"Full-time")+' · '+MU.esc(m.league.name)+'</span><span class="pill'+(live?' live':'')+'">'+(live?(st.elapsed!=null?st.elapsed+"'":st.long):MU.fmtDate(m.fixture.date))+'</span></div>'+
-      '<div class="vs"><div class="team">'+MU.crest(m.teams.home.name,56)+MU.esc(m.teams.home.name)+'</div><div class="score">'+m.goals.home+'–'+m.goals.away+(st.short==="PEN"&&m.score.penalty?'<small>'+m.score.penalty.home+'–'+m.score.penalty.away+' pens</small>':'')+'</div><div class="team">'+MU.crest(m.teams.away.name,56)+MU.esc(m.teams.away.name)+'</div></div>'+
-      '<p class="line">'+(sc.length?MU.esc(line(home?us:them))+(us.length&&them.length?' · ':'')+MU.esc(line(home?them:us)):'')+'</p>'+
-      '<div class="acts"><a class="btn" href="/manutd/match/?id='+m.fixture.id+'">Match centre</a><a class="btn ghost" href="/manutd/season/">Table</a></div>';
+  function cardLive(m,f){ // m: feed fixture; f: the same with events (may be null)
+    var s=side(m), st=m.fixture.status, live=LIVE.test(st.short), H=m.teams.home, A=m.teams.away;
+    var word=st.short==="HT"?"Half-time":live?(st.elapsed!=null?st.elapsed+" minutes gone":"In play"):st.short==="AET"?"After extra time":st.short==="PEN"&&m.score.penalty?m.score.penalty.home+"–"+m.score.penalty.away+" on penalties":"Full time";
+    headline(MU.short(H.name)+" "+m.goals.home+"–"+m.goals.away+" "+MU.short(A.name),word);
+    var sc=f?MU.goalEvents(f).filter(function(e){return e.ok}):[];
+    var line=function(t){var l=sc.filter(function(e){return e.team.id===t.id}); return l.length?'<b>'+esc(MU.short(t.name))+'</b> '+esc(l.map(function(e){return e.player.name.split(" ").pop()+" "+e.time.elapsed+(e.time.extra?"+"+e.time.extra:"")+"'"+(e.detail==="Penalty"?" pen":e.detail==="Own Goal"?" og":"")}).join(", ")):""};
+    var g=[line(H),line(A)].filter(Boolean).join("<br>");
+    $("matchSheet").innerHTML='<div class="row"><p class="goals">'+(g||esc(m.league.name)+(m.fixture.venue&&m.fixture.venue.name?", "+esc(m.fixture.venue.name):""))+'</p><div class="acts"><a class="btn" href="/manutd/match/?id='+m.fixture.id+'">Match centre</a><a class="btn lt" href="/manutd/season/#premier-league">Table</a></div></div>';
   }
-  if(next)cardUpcoming(next); else $("matchSheet").innerHTML='<div class="k">Next match</div><p class="line">No fixture in the file yet.</p>';
-  // ---- Match preview: head-to-head, last five meetings, form, doubts, the kit.
-  function preview(f){ if(!f||!document.getElementById("preview"))return; var el=document.getElementById("preview"), slug=(MU.crest(f.opp,1).match(/crests\/([^"]+)\.png/)||[])[1];
-    Promise.all([fetch("/manutd/history/clubs.json").then(function(r){return r.json()}).catch(function(){return []}),fetch("/manutd/kits/kits.json").then(function(r){return r.json()}).catch(function(){return []}),MU.api("injuries").catch(function(){return {response:[]}}),MU.api("standings").catch(function(){return null})]).then(function(res){
-      var ix=res[0], canon=ix.filter(function(x){return x.name===f.opp})[0]||ix.filter(function(x){return slug&&(MU.crest(x.name,1).match(/crests\/([^"]+)\.png/)||[])[1]===slug})[0];
-      var y=new Date().getUTCFullYear()-(new Date().getUTCMonth()>=6?0:1), sid=y+"-"+String(y+1).slice(2), kit=res[1].filter(function(k){return k.season===sid&&k.kind===(f.home?"home":"away")&&!k.gk})[0]||res[1].filter(function(k){return k.season===sid&&!k.gk&&k.kind!=="special"})[0];
-      var NN=MU.injuries(res[2],[]), inj=NN.list;
-      var me=res[3]&&res[3].response[0]?res[3].response[0].league.standings[0].filter(function(r){return r.team.id===MU.TEAM})[0]:null, them=res[3]&&res[3].response[0]?res[3].response[0].league.standings[0].filter(function(r){return r.team.name===f.opp||(MU.crest(r.team.name,1).match(/crests\/([^"]+)\.png/)||[])[1]===slug})[0]:null;
-      var h2hP=canon?fetch("/manutd/history/clubs/"+canon.slug+".json").then(function(r){return r.json()}).catch(function(){return null}):Promise.resolve(null);
-      h2hP.then(function(c){
-        var x=document.getElementById("mcx"), on=MU.esc(f.opp.split(" ")[0]), xh="";
-        if(x&&c&&c.all&&c.all.p){var a=c.all, pc=function(n){return (n/a.p*100).toFixed(1)+"%"};
-          xh+='<div class="hh"><div class="hk"><span>Head-to-head</span><small>'+a.p+' <span>Played</span></small></div><div class="bar" aria-hidden="true"><i class="w" style="width:'+pc(a.w)+'"></i><i class="d" style="width:'+pc(a.d)+'"></i><i class="l" style="width:'+pc(a.l)+'"></i></div>'+
-            '<div class="lg"><span><i class="w"></i>United <b>'+a.w+'</b></span><span><i class="d"></i>Drawn <b>'+a.d+'</b></span><span><i class="l"></i>'+on+' <b>'+a.l+'</b></span></div></div>'}
-        if(x&&me&&me.form)xh+='<div class="fm"><span class="fk">League form</span><span class="ft">United</span>'+MU.form(me.form)+(them&&them.form?'<span class="ft">'+on+'</span>'+MU.form(them.form):'')+'</div>';
-        if(x&&xh){x.innerHTML=xh; x.hidden=false}
-        var html='<h3>Match preview</h3><div class="two"><div>';
-        if(c){var a=c.all; html+='<div class="h2h"><div><b>'+a.p+'</b><span>Played</span></div><div><b>'+a.w+'</b><span>United</span></div><div><b>'+a.d+'</b><span>Drawn</span></div><div><b>'+a.l+'</b><span>'+MU.esc(f.opp.split(" ")[0])+'</span></div></div><h3>Last five meetings</h3><ul>'+c.matches.slice(-5).reverse().map(function(m){var res=m.gf>m.ga?"W":m.gf<m.ga?"L":"D"; return '<li><span>'+MU.fmtDate(m.d+"T12:00:00Z",{year:"numeric"})+' <small>'+(m.h?"H":"A")+' · '+MU.esc(m.div||"")+'</small></span><span>'+m.gf+'–'+m.ga+' '+MU.form(res)+'</span></li>'}).join("")+'</ul><p class="sub" style="margin:4px 0 0"><a href="/manutd/club/?c='+encodeURIComponent(c.name)+'">Full head-to-head →</a></p>'}
-        else html+='<p class="sub">No head-to-head in the archive for '+MU.esc(f.opp)+'.</p>';
-        html+='</div><div>';
-        if(me)html+='<h3>Form</h3><ul><li><span>United <small>'+me.rank+(["th","st","nd","rd"][me.rank%10>3||Math.floor(me.rank%100/10)===1?0:me.rank%10])+' · '+me.points+' pts</small></span><span>'+MU.form(me.form)+'</span></li>'+(them?'<li><span>'+MU.esc(f.opp)+' <small>'+them.rank+(["th","st","nd","rd"][them.rank%10>3||Math.floor(them.rank%100/10)===1?0:them.rank%10])+' · '+them.points+' pts</small></span><span>'+MU.form(them.form)+'</span></li>':'')+'</ul>';
-        html+='<h3>Doubts and absentees</h3>'+(inj.length?'<ul>'+inj.slice(0,8).map(function(x){return '<li><span><a class="pl" href="/manutd/player/?q='+encodeURIComponent(x.player.name)+'" style="color:inherit;text-decoration:none">'+MU.esc(x.player.name)+'</a> <small>'+MU.esc(x.player.reason||"")+'</small></span><span><small>'+MU.esc(x.player.type||"")+'</small></span></li>'}).join("")+'</ul>':'<p class="sub">No injuries or suspensions reported.</p>')+(NN.fetched?'<p class="sub">Updated '+MU.ago(NN.fetched)+(NN.asOf?' · squad list as of '+MU.fmtDate(NN.asOf):'')+'</p>':'');
-        if(kit)html+='<h3>The kit</h3><div class="kit"><a href="/manutd/kits/?k='+kit.id+'"><img src="/manutd/assets/kits/thumbs/'+kit.id+'.webp" alt=""></a><span>'+MU.esc(kit.label)+' '+MU.esc(kit.title.toLowerCase())+(f.home?'':' <small style="color:var(--muted)">(expected; depends on the clash)</small>')+'</span></div>';
-        html+='</div></div>'; el.innerHTML=html;
+  if(next)cardUpcoming(next); else {headline("Manchester United","since 1878"); $("matchSheet").innerHTML='<p class="goals">No fixture in the diary yet.</p>'}
+  // ---- Match preview: record against them, last five meetings, form, doubts, the kit
+  function preview(f){ if(!f||!$("preview"))return; var slugOf=function(n){return (MU.crest(n,1).match(/crests\/([^"]+)\.png/)||[])[1]}, slug=slugOf(f.opp);
+    var get=function(u){return fetch(u).then(function(r){return r.json()}).catch(function(){return null})};
+    Promise.all([get("/manutd/history/clubs.json"),get("/manutd/kits/kits.json"),MU.api("injuries").catch(function(){return {response:[]}}),MU.api("standings").catch(function(){return null})]).then(function(res){
+      var ix=res[0]||[], kits=res[1]||[], canon=ix.filter(function(x){return x.name===f.opp})[0]||ix.filter(function(x){return slug&&slugOf(x.name)===slug})[0];
+      if(kits.length)$("kitN").textContent=kits.length;
+      var y=new Date().getUTCFullYear()-(new Date().getUTCMonth()>=6?0:1), sid=y+"-"+String(y+1).slice(2), kit=kits.filter(function(k){return k.season===sid&&k.kind===(f.home?"home":"away")&&!k.gk})[0]||kits.filter(function(k){return k.season===sid&&!k.gk&&k.kind!=="special"})[0];
+      var NN=MU.injuries(res[2],[]), inj=NN.list, rows=res[3]&&res[3].response[0]?res[3].response[0].league.standings[0]:[];
+      var me=rows.filter(function(r){return r.team.id===MU.TEAM})[0], them=rows.filter(function(r){return r.team.name===f.opp||slugOf(r.team.name)===slug})[0];
+      (canon?get("/manutd/history/clubs/"+canon.slug+".json"):Promise.resolve(null)).then(function(c){
+        var el=$("preview"); if(!el)return; var html="", on=esc(MU.short(f.opp));
+        if(c&&c.all&&c.all.p){var a=c.all, l=c.matches[c.matches.length-1], b=$("fh2h"), e=$("flast");
+          b.innerHTML='<dt>Won, drawn, lost</dt><dd>'+a.w+', '+a.d+', '+a.l+'</dd>'; b.hidden=false;
+          if(l){e.innerHTML='<dt>Last meeting</dt><dd>'+(l.gf>l.ga?"Won":l.gf<l.ga?"Lost":"Drew")+' '+l.gf+'–'+l.ga+', '+new Date(l.d+"T12:00:00Z").toLocaleDateString("en-GB",{month:"short",year:"numeric",timeZone:"UTC"})+'</dd>'; e.hidden=false}
+          html+='<div><h3>Last five meetings</h3><ul>'+c.matches.slice(-5).reverse().map(function(m){return '<li><span>'+MU.fmtDate(m.d+"T12:00:00Z",{weekday:undefined,year:"numeric"})+' <small>'+(m.h?"Home":"Away")+'</small></span><span>'+m.gf+'–'+m.ga+' '+MU.form(m.gf>m.ga?"W":m.gf<m.ga?"L":"D")+'</span></li>'}).join("")+'</ul><a class="more" href="/manutd/club/?c='+encodeURIComponent(c.name)+'">Full head-to-head</a></div>'}
+        else html+='<div><h3>Last five meetings</h3><p class="sub">No head-to-head in the archive for '+esc(f.opp)+'.</p></div>';
+        html+='<div>'; if(me)html+='<h3>League form</h3><ul><li><span>United <small>'+ord(me.rank)+' · '+me.points+' pts</small></span>'+MU.form(me.form)+'</li>'+(them?'<li><span>'+on+' <small>'+ord(them.rank)+' · '+them.points+' pts</small></span>'+MU.form(them.form)+'</li>':'')+'</ul>';
+        if(kit)html+='<div class="kit"><a href="/manutd/kits/?k='+kit.id+'"><img src="/manutd/assets/kits/thumbs/'+kit.id+'.webp" alt=""></a><span>'+esc(kit.label)+' '+esc(kit.title.toLowerCase())+(f.home?'':' <small>(expected; depends on the clash)</small>')+'</span></div>';
+        html+='</div><div><h3>Doubts and absentees</h3>'+(inj.length?'<ul>'+inj.slice(0,8).map(function(x){return '<li><a href="/manutd/player/?q='+encodeURIComponent(x.player.name)+'">'+esc(x.player.name)+'</a><small>'+esc(x.player.reason||x.player.type||"")+'</small></li>'}).join("")+'</ul>':'<p class="sub">No injuries or suspensions reported.</p>')+(NN.fetched?'<p class="sub">Updated '+MU.ago(NN.fetched)+'</p>':'')+'</div>';
+        el.innerHTML=html;
       });
     }).catch(function(){});
   }
   preview(next);
-  if(window.MUMiles)MUMiles.render($("msSheet"),null,{bars:true});
-  // ---- On this day
+  // ---- The nearest landmark, large; the rest underneath
+  if(window.MUMiles)MUMiles.render($("msSheet"),null,{bars:true,lead:function(it){$("msT").innerHTML=it.t; $("msL").innerHTML=it.s; if(/Fernandes/.test(it.t)){var p=$("msPic"); p.src="/manutd/photos/brentford-2026-corner.webp"; p.alt="Bruno Fernandes, number 8, walking to take a corner at Old Trafford"; p.width=754}}});
+  // ---- On this day: the two that matter most (a meeting with the next opponent first), then all of them
   fetch("/manutd/history/onthisday.json").then(function(r){return r.json()}).then(function(O){
-    var d=new Date(), md=d.toLocaleDateString("en-GB",{month:"2-digit",day:"2-digit",timeZone:MU.TZ}).split("/").reverse().join("-"), ms=O[md]||[], yr=d.getFullYear();
-    $("otdNote").textContent=ms.length?ms.length+" United matches on "+MU.fmtDate(d.toISOString(),{weekday:undefined,day:"numeric",month:"long"})+" since 1886.":"No United match on this date in the archive.";
-    $("otd").innerHTML=ms.slice(0,5).map(function(m){var res=m.gf>m.ga?"W":m.gf<m.ga?"L":"D", y=parseInt(m.d,10);
-      return '<div class="lastrow"><span class="d otdy">'+y+'</span><span class="ha">'+(m.h?"H":"A")+'</span><span class="o">'+MU.club(m.o)+'<small>'+MU.esc(m.comp||m.div)+(m.r?' · '+MU.esc(m.r):'')+(m.scorers?' · '+MU.esc(m.scorers):'')+'</small></span><span class="r">'+(m.id?'<a href="/manutd/match/?id='+m.id+'">':'<a href="/manutd/history/season/?s='+m.s+'">')+m.gf+'–'+m.ga+'</a></span>'+MU.form(res)+'</div>'}).join("");
-  }).catch(function(){});
-  // fixture row: date and kick-off together on the left, opponent with competition crest + label, calendar on the right
-  function upRow(home,opp,ko,comp,venue,prov,id,fx){var meta=['<span class="cm">'+(MU.comp(comp,14)||"")+MU.esc(String(comp||"").replace(/^UEFA /,""))+'</span>']; if(!home&&venue)meta.push(MU.esc(venue));
-    var when='<span class="when"><span class="dt">'+MU.fmtDate(ko)+'</span><b class="upko">'+MU.fmtLocal(ko)+'</b>'+(MU.IN_UK?'':'<small class="tz">'+MU.fmtUK(ko)+' UK</small>')+(prov?MU.prov(prov):'')+'</span>';
-    var nm=(id?'<a class="on" href="/manutd/match/?id='+id+'">':'<span class="on">')+MU.crest(opp)+MU.esc(opp)+(id?'</a>':'</span>');
-    var cal=fx?MU.calMenu(fx,{icon:true,what:opp}):'<span></span>';
-    return '<div class="uprow">'+when+'<span class="ha">'+(home?"H":"A")+'</span><span class="o">'+nm+'<small>'+meta.filter(Boolean).join(' · ')+'</small></span>'+cal+'</div>'}
-  $("upcoming").innerHTML=fx.filter(function(f){return new Date(f.ko)>now}).slice(0,6).map(function(f){return upRow(f.home,f.opp,f.ko,f.comp,f.venue,f,null,f)}).join("");
-  // ---- Live bits: table tile + compact table + pace, team news, last five, live/finished match card
+    var d=new Date(), md=dayKey(d).slice(5), ms=O[md]||[], long=MU.fmtDate(d.toISOString(),{weekday:undefined,day:"numeric",month:"long",year:undefined});
+    var url=function(m){return m.id?'/manutd/match/?id='+m.id:'/manutd/history/season/?s='+m.s}, vs=function(m){return m.h?"United "+m.gf+"–"+m.ga+" "+m.o:m.o+" "+m.ga+"–"+m.gf+" United"};
+    $("otdT").textContent=(window.MU_T&&window.MU_LANG!=="en"?MU_T("On the date"):"On")+" "+long;
+    $("otdNote").textContent=ms.length?ms.length+" United matches on this date since 1886.":"No United match on this date in the archive.";
+    var same=function(m){return next&&(m.o===next.opp||MU.short(m.o)===MU.short(next.opp))}, w=function(m){return (same(m)?100:0)+(m.key?20:0)+(m.w||0)};
+    $("otd").innerHTML=ms.slice().sort(function(a,b){return w(b)-w(a)}).slice(0,2).map(function(m){return '<a href="'+url(m)+'"><b>'+m.gf+'–'+m.ga+'</b><strong>'+esc(m.o)+(m.h?" at home, ":" away, ")+m.d.slice(0,4)+'</strong><span>'+esc(m.comp||m.div||"")+(m.r?", "+esc(m.r):"")+(m.scorers?'<br>'+esc(m.scorers):"")+'</span></a>'}).join("");
+    if(ms.length>2){$("otdAll").hidden=false; $("otdAll").querySelector("ul").innerHTML=ms.slice().sort(function(a,b){return a.d<b.d?1:-1}).map(function(m){return '<li><a href="'+url(m)+'"><time datetime="'+m.d+'">'+m.d.slice(0,4)+'</time><span>'+esc(m.o)+(m.h?" at home":" away")+'</span><b>'+m.gf+'–'+m.ga+'</b></a></li>'}).join("")}
+  }).catch(function(){$("otdNote").textContent="The archive didn’t load. Reload to try again."});
+  // ---- Next up. A row: kick-off, date, opponent, competition, cheapest seat for a home game, calendar
+  var SEATS=null, UP=[];
+  function upRow(u){var seat=u.home&&SEATS&&SEATS.from[u.fx?u.fx.opp:u.opp];
+    var nm='<span class="cr">'+crestOr({name:u.opp,logo:u.logo},42)+'</span>'+(u.id?'<a class="nm" href="/manutd/match/?id='+u.id+'">':'<span class="nm">')+esc(MU.short(u.opp))+(u.id?'</a>':'</span>');
+    return '<li><span class="ko">'+MU.fmtLocal(u.ko)+(MU.IN_UK?'':'<small>'+MU.fmtUK(u.ko)+' UK</small>')+'</span><span class="da">'+MU.fmtDate(u.ko)+(u.home?", home":", away")+MU.prov(u.k)+'</span>'+nm+'<span class="co">'+esc(String(u.comp||"").replace(/^UEFA /,""))+'</span><span class="st">'+(seat?'<a class="seat" href="/manutd/trips/">Seats from £'+seat+'</a>':u.home?'':esc(u.venue||""))+'</span><span class="cal">'+(u.fx?MU.calMenu(u.fx,{icon:true,what:u.opp}):'')+'</span></li>'}
+  function drawUp(){$("upcoming").innerHTML=UP.map(upRow).join("")||'<li>No fixtures published yet.</li>'; if(SEATS&&UP.some(function(u){return u.home&&SEATS.from[u.fx?u.fx.opp:u.opp]}))$("seatNote").textContent="Cheapest adult seat on general sale when last checked, "+SEATS.checked+"."}
+  $("calAll").innerHTML=MU.calMenu(null,{dl:true});
+  UP=fx.filter(function(f){return new Date(f.ko)>now&&f!==next}).slice(0,6).map(function(f){return {home:f.home,opp:f.opp,ko:f.ko,comp:f.comp,venue:f.venue,k:f,fx:f}}); drawUp();
+  fetch("/manutd/seats.json").then(function(r){return r.json()}).then(function(j){SEATS=j; drawUp()}).catch(function(){});
+  // ---- The table around United
   MU.api("standings").then(function(j){
     var rows=j.response[0].league.standings[0], me=rows.filter(function(r){return r.team.id===MU.TEAM})[0]; if(!me)return;
-    var t=$("tileTable"); t.querySelector(".v").textContent=ord(me.rank)+" · "+me.points+" pts"; t.querySelector(".s").innerHTML=me.all.played+" played · "+MU.form(me.form); t.querySelector(".t").textContent=(me.description||"").replace(/Promotion - /,"");
-    var i=rows.indexOf(me), pick=rows.slice(0,2).concat(rows.slice(Math.max(2,i-1),Math.min(rows.length,i+2))), prev=null;
-    $("miniSheet").removeAttribute("aria-busy"); $("mini").innerHTML='<table class="mini"><thead><tr><th>#</th><th>Team</th><th class="n">P</th><th class="n">GD</th><th class="n">Pts</th></tr></thead><tbody>'+pick.map(function(r){var gap=prev&&r.rank-prev.rank>1; prev=r; var cls=(r.team.id===MU.TEAM?"us":"")+(/relegation/i.test(r.description||"")?" rel":""); return (gap?'<tr class="gap"><td colspan="5">· · ·</td></tr>':'')+'<tr class="'+cls+'"><td class="pos">'+r.rank+'</td><td>'+MU.club(r.team.name)+'</td><td class="n">'+r.all.played+'</td><td class="n">'+(r.goalsDiff>0?"+":"")+r.goalsDiff+'</td><td class="n"><b>'+r.points+'</b></td></tr>'}).join("")+'</tbody></table>';
-    fetch("/manutd/history/pace.json").then(function(r){return r.json()}).then(function(P){var n=me.all.played; if(n<3)return; var rs=[]; Object.keys(P).forEach(function(s){var v=P[s]; if(v.tier===1&&v.run.length>=n)rs.push(v.run[n-1][0])}); rs.sort(function(a,b){return b-a}); var better=rs.filter(function(p){return p>me.points}).length; $("pace").innerHTML=ord(better+1)+"-best start of "+(rs.length+1)+" top-flight seasons at "+n+" games · <a href=\"/manutd/season/\">how it compares</a>"; $("tileTable").querySelector(".t").textContent=ord(better+1)+"-best start of "+(rs.length+1)}).catch(function(){});
-  }).catch(function(){});
+    $("tableT").textContent=ord(me.rank)+" on "+me.points+" points";
+    var i=rows.indexOf(me), pick=rows.slice(0,2).concat(rows.slice(Math.max(2,i-1),Math.min(rows.length,Math.max(2,i-1)+3))), prev=null;
+    $("mini").innerHTML='<table class="mini"><thead><tr><th>#</th><th>Team</th><th class="n">P</th><th class="n">GD</th><th class="n">Pts</th></tr></thead><tbody>'+pick.map(function(r){var gap=prev&&r.rank-prev.rank>1; prev=r; return (gap?'<tr class="gap"><td colspan="5"></td></tr>':'')+'<tr class="'+(r.team.id===MU.TEAM?"us":"")+'"><td>'+r.rank+'</td><td>'+MU.club(r.team.name)+'</td><td class="n">'+r.all.played+'</td><td class="n">'+(r.goalsDiff>0?"+":"")+r.goalsDiff+'</td><td class="n">'+r.points+'</td></tr>'}).join("")+'</tbody></table>';
+  }).catch(function(e){MU.apiDown($("mini"),e)});
+  // ---- The season in bars, from every finished competitive game
+  function season(played){var G=played.slice().reverse().map(function(m){var s=side(m); return {m:m,s:s,r:s.gf>s.ga?"W":s.gf<s.ga?"L":"D"}}), n=G.length, w=G.filter(function(g){return g.r==="W"}).length;
+    $("seasonSec").removeAttribute("aria-busy"); if(!n){$("barRead").textContent="The season hasn’t started yet."; return}
+    $("winsT").textContent=(w||"No")+(w===1?" win in ":" wins in ")+n;
+    var mu=Math.max.apply(null,G.map(function(g){return g.s.gf}).concat([1])), md=Math.max.apply(null,G.map(function(g){return g.s.ga}).concat([1])), el=$("bars"); el.style.setProperty("--mu",mu); el.style.setProperty("--md",md);
+    el.innerHTML=G.map(function(g,i){return '<li><a href="/manutd/match/?id='+g.m.fixture.id+'" data-i="'+i+'" aria-label="'+esc(MU.short(g.s.opp.name))+", "+(g.s.h?"home":"away")+", "+g.s.gf+"–"+g.s.ga+'"><span class="up"><i'+(g.s.gf?' class="s"':'')+' style="height:'+g.s.gf/mu*100+'%"></i></span><span class="dn"><i style="height:'+g.s.ga/md*100+'%"></i></span>'+crestOr(g.s.opp,24)+'</a></li>'}).join("");
+    function read(i){var g=G[i]; if(!g)return; el.querySelectorAll("a").forEach(function(a,k){a.classList.toggle("on",k===i)});
+      $("barRead").innerHTML='<span>'+MU.fmtDate(g.m.fixture.date)+'</span><a href="/manutd/match/?id='+g.m.fixture.id+'">'+esc(MU.short(g.s.opp.name)+(g.s.h?" at home, ":" away, ")+g.s.gf+"–"+g.s.ga)+'</a>'+MU.form(g.r)}
+    var at=function(e){var a=e.target.closest("a[data-i]"); if(a)read(+a.dataset.i)}; el.addEventListener("pointerover",at); el.addEventListener("focusin",at);
+    // a finger: the first tap shows the game, a second one opens it
+    el.addEventListener("click",function(e){var a=e.target.closest("a[data-i]"); if(a&&matchMedia("(pointer:coarse)").matches&&el.dataset.t!==a.dataset.i){e.preventDefault(); el.dataset.t=a.dataset.i; read(+a.dataset.i)}});
+    read(n-1);
+    var L=G.filter(function(g){return g.m.league.name==="Premier League"}), pts=L.reduce(function(t,g){return t+(g.r==="W"?3:g.r==="D"?1:0)},0), y=played[0].league.season, last=(y-1)+"-"+String(y).slice(2); if(!L.length)return;
+    fetch("/manutd/history/pace.json").then(function(r){return r.json()}).then(function(P){var k=L.length, v=P[last], was=v&&v.run[k-1]?v.run[k-1][0]:null, rs=[]; delete P[y+"-"+String(y+1).slice(2)];
+      Object.keys(P).forEach(function(s){var v=P[s]; if(v.tier===1&&v.run.length>=k)rs.push(v.run[k-1][0])});
+      $("pts").innerHTML='<strong>'+pts+' points from '+k+' league games.</strong>'+(was!=null?' <span>At this stage last season United had '+was+'.</span>':'');
+      if(k>=3)$("pace").innerHTML=ord(rs.filter(function(p){return p>pts}).length+1)+"-best start of "+(rs.length+1)+" top-flight seasons at "+k+" games · <a href=\"/manutd/season/\">how it compares</a>"}).catch(function(){});
+  }
+  // ---- Team news, last match, live card
   var lastDetailResolve, lastDetail=new Promise(function(r){lastDetailResolve=r}); setTimeout(function(){lastDetailResolve(null)},15000);
   Promise.all([MU.api("injuries"),lastDetail]).then(function(r){var N=MU.injuries(r[0],r[1]?[r[1]]:[]), inj=N.list, t=$("tileNews");
     t.querySelector(".v").textContent=inj.length?N.out.length+" out"+(N.doubts.length?", "+N.doubts.length+" doubt"+(N.doubts.length>1?"s":""):""):"No absentees reported";
-    t.querySelector(".s").textContent=N.out.concat(N.doubts).slice(0,3).map(function(x){return x.player.name.split(" ").pop()+(x.player.reason?" ("+x.player.reason.toLowerCase()+")":"")}).join(", ")+(N.back.length?(inj.length?" · ":"")+"back: "+N.back.map(function(x){return x.player.name.split(" ").pop()+" ("+x.back.what+" v "+x.back.opp+")"}).join(", "):"");
-    t.querySelector(".t").innerHTML='<a href="/manutd/squad/#availability">Availability →</a>'+(N.fetched?' · <span title="When this site last pulled the list from the feed">updated '+MU.ago(N.fetched)+'</span>':'')+(N.asOf?' · <span title="The squad list this is based on">as of '+MU.fmtDate(N.asOf)+'</span>':'');
-  }).catch(function(){});
+    t.querySelector(".s").textContent=N.out.concat(N.doubts).slice(0,4).map(function(x){return x.player.name.split(" ").pop()+(x.player.reason?" ("+x.player.reason.toLowerCase()+")":"")}).join(", ")+(N.back.length?(inj.length?" · ":"")+"back: "+N.back.map(function(x){return x.player.name.split(" ").pop()+" ("+x.back.what+" v "+x.back.opp+")"}).join(", "):"");
+    t.querySelector(".t").innerHTML='<a href="/manutd/squad/#availability">Availability</a>'+(N.fetched?' · <span title="When this site last pulled the list from the feed">updated '+MU.ago(N.fetched)+'</span>':'')+(N.asOf?' · <span title="The squad list this is based on">as of '+MU.fmtDate(N.asOf)+'</span>':'');
+  }).catch(function(){$("tileNews").hidden=true});
   MU.api("fixtures").then(function(j){
     var all=j.response.filter(function(m){return !/riendl/.test(m.league.name)}).sort(function(a,b){return b.fixture.timestamp-a.fixture.timestamp});
-    var played=all.filter(function(m){return /FT|AET|PEN/.test(m.fixture.status.short)}).slice(0,5);
-    $("last").innerHTML=played.map(function(m){var home=m.teams.home.id===MU.TEAM, opp=home?m.teams.away:m.teams.home, gf=home?m.goals.home:m.goals.away, ga=home?m.goals.away:m.goals.home, res=gf>ga?"W":gf<ga?"L":"D";
-      return '<div class="uprow done"><span class="when"><span class="dt">'+MU.fmtDate(m.fixture.date)+'</span></span><span class="ha">'+(home?"H":"A")+'</span><span class="o"><a class="on" href="/manutd/match/?id='+m.fixture.id+'">'+(MU.crest(opp.name,1)?MU.crest(opp.name):'<img class="crest" src="'+opp.logo+'" alt="" width="22" height="22">')+MU.esc(opp.name)+'</a><small><span class="cm">'+(MU.comp(m.league.name,14)||"")+MU.esc(m.league.name.replace(/^UEFA /,""))+'</span></small></span><span class="res"><a class="sc" href="/manutd/match/?id='+m.fixture.id+'">'+gf+'–'+ga+'</a>'+MU.form(res)+'</span></div>'}).join("");
-    // live or recently finished match takes over the card
-    var live=all.filter(function(m){return /1H|HT|2H|ET|P|BT|LIVE/.test(m.fixture.status.short)})[0], recent=played[0]&&(Date.now()-played[0].fixture.timestamp*1000<6*3600000)?played[0]:null, take=live||recent;
-    if(take){cardLive(take,null); MU.api("match",{fixture:take.fixture.id}).then(function(k){var f=k.response&&k.response[0]; lastDetailResolve(f&&/FT|AET|PEN/.test(f.fixture.status.short)?f:null); if(f){cardLive(f,f); if(!live){$("report").innerHTML=MU.report(f,{label:"Match report",photo:false,highlights:false}); MU.fillReport($("report"),f); $("reportWrap").hidden=false}}}).catch(function(){lastDetailResolve(null)}); if(live)setTimeout(function(){location.reload()},60000)}
-    else if(played[0]){MU.api("match",{fixture:played[0].fixture.id}).then(function(k){var f=k.response&&k.response[0]; lastDetailResolve(f||null); if(f){$("report").innerHTML=MU.report(f,{label:"Latest match",photo:false,highlights:false}); MU.fillReport($("report"),f); $("reportWrap").hidden=false}}).catch(function(){lastDetailResolve(null)})}
-    else lastDetailResolve(null);
-    var nxt=all.filter(function(m){return !/FT|AET|PEN|CANC/.test(m.fixture.status.short)}).sort(function(a,b){return a.fixture.timestamp-b.fixture.timestamp})[0];
+    var played=all.filter(function(m){return DONE.test(m.fixture.status.short)}); season(played);
+    var live=all.filter(function(m){return LIVE.test(m.fixture.status.short)})[0], recent=played[0]&&(Date.now()-played[0].fixture.timestamp*1000<6*3600000)?played[0]:null, take=live||recent, last=played[0];
+    var rep=function(f,label){$("report").innerHTML=MU.report(f,{label:label,photo:false,highlights:false}); MU.fillReport($("report"),f)};
+    if(take){cardLive(take,null); if(!live)$("seasonSec").parentNode.insertBefore($("lastSheet"),$("seasonSec"));   // just finished: the report comes first
+      MU.api("match",{fixture:take.fixture.id}).then(function(k){var f=k.response&&k.response[0]; lastDetailResolve(f&&DONE.test(f.fixture.status.short)?f:null); if(f){cardLive(f,f); if(!live)rep(f,"Match report")}}).catch(function(){lastDetailResolve(null)}); if(live)setTimeout(function(){location.reload()},60000)}
+    if(!take||live){if(last)MU.api("match",{fixture:last.fixture.id}).then(function(k){var f=k.response&&k.response[0]; if(!live)lastDetailResolve(f||null); if(f)rep(f,"Latest match")}).catch(function(e){lastDetailResolve(null); MU.apiDown($("report"),e)}); else {lastDetailResolve(null); $("report").innerHTML='<p class="wait">No match played yet this season.</p>'}}
+    var todo=all.filter(function(m){return !DONE.test(m.fixture.status.short)&&!/^(CANC|PST)$/.test(m.fixture.status.short)}).sort(function(a,b){return new Date(MU.ko(a).ko)-new Date(MU.ko(b).ko)}), nxt=todo.filter(function(m){return !LIVE.test(m.fixture.status.short)})[0];
     if(nxt&&$("mcBtn"))$("mcBtn").href="/manutd/match/?id="+nxt.fixture.id;
-    var up=all.filter(function(m){return m.fixture.status.short==="NS"||m.fixture.status.short==="TBD"}).sort(function(a,b){return new Date(MU.ko(a).ko)-new Date(MU.ko(b).ko)}).slice(0,6);
-    if(up.length)$("upcoming").innerHTML=up.map(function(m){var home=m.teams.home.id===MU.TEAM, opp=home?m.teams.away:m.teams.home, k=MU.ko(m); return upRow(home,opp.name,k.ko,m.league.name,m.fixture.venue&&m.fixture.venue.name,k,m.fixture.id,MU.fixFor(opp.name,home,m.fixture.date))}).join("");
-  }).catch(function(e){MU.apiDown($("last"),e)});
-
-  // Explore: show one section at a time; the choice is remembered on this device
-  (function(){var box=document.querySelector(".xfilt"), sheet=$("secSheet"), k="mu:explore"; if(!box)return;
-    function pick(v,save){box.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.x===v)});
-      sheet.querySelectorAll(".xgroup").forEach(function(g){g.hidden=!!v&&g.dataset.x!==v}); sheet.classList.toggle("filtered",!!v); if(save)try{localStorage.setItem(k,v)}catch(e){}}
-    var v=""; try{v=localStorage.getItem(k)||""}catch(e){} if(!/^[mph]?$/.test(v))v=""; pick(v);
-    box.addEventListener("click",function(e){var b=e.target.closest("button"); if(b)pick(b.dataset.x,true)})})();
+    var up=todo.filter(function(m){return /^(NS|TBD)$/.test(m.fixture.status.short)&&(take||m!==nxt)}).slice(0,6);
+    if(up.length){UP=up.map(function(m){var s=side(m), k=MU.ko(m); return {home:s.h,opp:s.opp.name,logo:s.opp.logo,ko:k.ko,k:k,comp:m.league.name,venue:m.fixture.venue&&m.fixture.venue.name,id:m.fixture.id,fx:MU.fixFor(s.opp.name,s.h,m.fixture.date)}}); drawUp()}
+  }).catch(function(e){MU.apiDown($("barRead"),e); MU.apiDown($("report"),e); $("seasonSec").removeAttribute("aria-busy")});
   // Match alerts can be folded away; the choice is remembered on this device
   (function(){var b=$("alertFold"), body=$("alertBody"), k="mu:alertsHidden";
-    function set(h,save){body.hidden=h; b.setAttribute("aria-expanded",!h); b.textContent=h?"Show":"Hide"; $("alerts").classList.toggle("folded",h); if(save)try{localStorage.setItem(k,h?"1":"0")}catch(e){}}
+    function set(h,save){body.hidden=h; b.setAttribute("aria-expanded",!h); b.textContent=h?"Show":"Hide"; if(save)try{localStorage.setItem(k,h?"1":"0")}catch(e){}}
     var h=false; try{h=localStorage.getItem(k)==="1"}catch(e){} set(h);
     b.addEventListener("click",function(){set(!body.hidden,true)})})();
 })();

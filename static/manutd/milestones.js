@@ -122,9 +122,10 @@
       var it=R.items, n=R.next, on=n&&(R.club?R.club.name:n.o), head=n?(n.home?"United v "+esc(on):esc(on)+" v United")+" · "+MU.fmtDate(n.ko):"";
       if(opt.hideEmpty&&!it.length){el.hidden=true;return}
       el.hidden=false; el.removeAttribute("aria-busy");
+      if(opt.lead&&it.length){it=it.slice(); opt.lead(it.shift(),R)}   // the page shows the first one itself, large
       var top=it.slice(0,opt.all?99:3), rest=it.slice(opt.all?99:3);
       el.querySelector(".msbody").innerHTML=(n?'<p class="sub msfor">Before '+head+'</p>':'')+
-        (it.length?'<ul class="ms">'+top.map(function(x){return row(x,opt.bars)}).join("")+'</ul>'+(rest.length?'<ul class="ms" hidden>'+rest.map(function(x){return row(x,opt.bars)}).join("")+'</ul><button class="tlink msmore" type="button" aria-expanded="false">View all milestones ('+it.length+')</button>':''):'<p class="sub">Nothing within reach'+(n?' before '+head:'')+'.</p>')+
+        (opt.lead&&!it.length&&R.items.length?'':it.length?'<ul class="ms">'+top.map(function(x){return row(x,opt.bars)}).join("")+'</ul>'+(rest.length?'<ul class="ms" hidden>'+rest.map(function(x){return row(x,opt.bars)}).join("")+'</ul><button class="tlink msmore" type="button" aria-expanded="false">View all milestones ('+it.length+')</button>':''):'<p class="sub">Nothing within reach'+(n?' before '+head:'')+'.</p>')+
         '<details class="msnote"><summary>How these are counted</summary><p class="sub">All competitions unless stated. Totals to '+MU.fmtDate(R.asof+"T12:00:00Z",{weekday:undefined})+'; apps from the season squad lists (1993/94 on), goals from every scorer in the archive.</p></details>';
       var b=el.querySelector(".msmore"); if(b)b.addEventListener("click",function(){var u=el.querySelectorAll("ul.ms")[1], open=u.hidden; u.hidden=!open; b.setAttribute("aria-expanded",open); b.textContent=open?"Show fewer":"View all milestones ("+it.length+")"});
     }).catch(function(){ if(opt.hideEmpty){el.hidden=true;return} el.querySelector(".msbody").innerHTML='<p class="sub">Milestones unavailable right now.</p>' });
