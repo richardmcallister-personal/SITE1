@@ -1,5 +1,5 @@
 // Single fixture source for every page (hub, season, trips, squad, match).
-// Dates/times from the club's official fixtures page, checked 22 Dec 2026, stored as UTC.
+// Dates/times from the club's official fixtures page, checked 29 Dec 2026, stored as UTC.
 // conf:true  = kick-off confirmed (Premier League TV picks announced, or a UEFA date).
 // conf:false = provisional: the original Premier League slot, which may move once that month's TV picks are announced
 //              (January picks are normally announced mid-November, and so on month by month).
@@ -257,10 +257,10 @@ window.MU_FIXTURES=[
 {
 "opp": "Chelsea",
 "comp": "Premier League",
-"ko": "2027-02-06T15:00:00Z",
+"ko": "2027-02-06T17:30:00Z",
 "home": true,
 "venue": "Old Trafford",
-"conf": false,
+"conf": true,
 "sales": [
 {
 "what": "Members' ballot",
@@ -272,19 +272,19 @@ window.MU_FIXTURES=[
 {
 "opp": "Brighton & Hove Albion",
 "comp": "Premier League",
-"ko": "2027-02-10T20:00:00Z",
+"ko": "2027-02-09T20:15:00Z",
 "home": true,
 "venue": "Old Trafford",
-"conf": false
+"conf": true
 },
 {
 "opp": "Nottingham Forest",
 "comp": "Premier League",
-"ko": "2027-02-20T15:00:00Z",
+"ko": "2027-02-21T16:30:00Z",
 "home": false,
 "venue": "The City Ground",
 "col": "#DD0000",
-"conf": false,
+"conf": true,
 "sales": [
 {
 "what": "Away ballot",
@@ -297,10 +297,10 @@ window.MU_FIXTURES=[
 {
 "opp": "Arsenal",
 "comp": "Premier League",
-"ko": "2027-02-27T15:00:00Z",
+"ko": "2027-02-28T16:30:00Z",
 "home": true,
 "venue": "Old Trafford",
-"conf": false,
+"conf": true,
 "sales": [
 {
 "what": "Members' ballot",
@@ -449,6 +449,6 @@ window.MU_FIXTURES=[
 "ko": "2027-05-30T15:00:00Z",
 "home": true,
 "venue": "Old Trafford",
-"conf": false
+"conf": true
 }
 ];
