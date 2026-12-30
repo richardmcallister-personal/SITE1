@@ -79,8 +79,9 @@ Shared components live in `mu.css` (`.sheet .h2h .facts .filters .bar .two .res 
 Hub desktop ≥900px: three independent columns (`.hub .col`), not a row-aligned grid —
 cards must stack edge to edge. Phone order is set with `order:` on the sheets.
 
-On `redesign` since 27 Dec 2026 the "Floodlights" layer at the end of `mu.css` replaces the red masthead and Anton with a
-night-blue masthead and Archivo; see HANDOVER.md. Page classes there are scoped to `body.fl`.
+On `redesign` since 27 Dec 2026 the "Floodlights" layer at the end of `mu.css` is the design: red
+masthead and title bands (`--mastbg`) with MANCHESTER UNITED in Anton as on the live site, Archivo for everything else, neutral
+black (`--night`) for dark bands. Richard asked for red instead of navy on 30 Dec 2026. See HANDOVER.md. Page classes there are scoped to `body.fl`.
 
 ## Data and time rules
 

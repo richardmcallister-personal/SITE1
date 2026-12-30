@@ -16,7 +16,7 @@ window.MU=(function(){
     setTimeout(function(){d.classList.add("out"); setTimeout(function(){d.remove()},500)},900)}catch(e){}})();
   // Appearance: auto (device) / light / dark, remembered on this device; the switch sits in the footer of every page.
   function theme(mode){try{if(mode==="auto")localStorage.removeItem("mu:theme"); else localStorage.setItem("mu:theme",mode)}catch(e){} if(mode==="auto")document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme",mode);
-    var m=document.querySelector('meta[name="theme-color"]'); if(m)m.setAttribute("content",getComputedStyle(document.documentElement).getPropertyValue("--night").trim()||"#0b1a2b");
+    var m=document.querySelector('meta[name="theme-color"]'); if(m)m.setAttribute("content",getComputedStyle(document.documentElement).getPropertyValue("--mastbg").trim()||"#da020e");
     document.querySelectorAll(".themesw button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.m===mode)})}
   (function(){try{var t=localStorage.getItem("mu:theme"); if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
   function themeSwitch(){var f=document.querySelector("footer.mu"); if(!f||f.querySelector(".themesw"))return; var cur="auto"; try{cur=localStorage.getItem("mu:theme")||"auto"}catch(e){}
@@ -29,7 +29,7 @@ window.MU=(function(){
     var cal=calFeed("").webcal;
     var sis=[["https://irelandfootball.wiki/","Ireland Football","irelandfootball.wiki","irelandfootball"],["https://irelandrugby.wiki/","Ireland Rugby","irelandrugby.wiki","irelandrugby"],["https://limerickhurling.wiki/","Limerick Hurling","limerickhurling.wiki","limerickhurling"],["https://footballclub.wiki/","Football Club Wiki","footballclub.wiki","footballclub"]];
     var d=document.createElement("div"); d.className="sitefoot";
-    d.innerHTML='<div class="fbrand"><a class="fname" href="/manutd/"><img src="/manutd/assets/crest-44.webp" alt="" width="36" height="36"><span translate="no">manutd.wiki</span></a><p class="fdata">Data: API-Football, Wikipedia (CC BY-SA), Wikimedia Commons.</p></div>'+
+    d.innerHTML='<div class="fbrand"><a class="fname" href="/manutd/"><img src="/manutd/assets/crest-44.webp" alt="" width="36" height="36"><span translate="no">Manchester United</span></a><p class="fdata">Data: API-Football, Wikipedia (CC BY-SA), Wikimedia Commons.</p></div>'+
       '<div class="fcols" id="more">'+col("Matches",[["/manutd/news/","News briefing"],["/manutd/season/","Season and fixtures"],["/manutd/trips/","Plan a trip"],["/manutd/grounds/","Away ground guides"],[cal,"Fixtures in your calendar"]])+
       col("Players",[["/manutd/squad/","Squad and availability"],["/manutd/youth/","Academy and loans"],["/manutd/numbers/","Who wore this number?"],["/manutd/where/","Where did they go?"]])+
       col("Archive",[["/manutd/history/seasons/","Every season"],["/manutd/find/","Find that match"],["/manutd/rivalry/","Rivalries"],["/manutd/comebacks/","Comeback collection"],["/manutd/highlights/","Match highlights"],["/manutd/ask/","Ask the archive"]])+
@@ -63,12 +63,11 @@ window.MU=(function(){
       var m=document.createElement("div"); m.className="mast"; h.parentNode.insertBefore(m,h); m.appendChild(h); if(n)m.appendChild(n);
       // the wordmark; the page's own heading text moves into a title band under the masthead (the full-width pages have their own)
       var br=h.querySelector(".brand"), h1=br&&br.querySelector("h1"), fr=h.querySelector(".from");
-      if(br&&!br.querySelector(".bname")){var w=document.createElement("span"); w.className="bname"; w.setAttribute("translate","no"); w.textContent="manutd.wiki"; br.appendChild(w)}
+      if(br&&!br.querySelector(".bname")){var w=document.createElement("span"); w.className="bname"; w.setAttribute("translate","no"); w.textContent="Manchester United"; br.appendChild(w)}
       if(h1){var ph=document.createElement("div"); ph.className="pagehead"+(/\/(club|player|manager|rivalry|where|history\/(season|seasons|records|managers|opponents|timeline))\//.test(location.pathname)?" detail":""); h1.className="sr"; ph.appendChild(h1); if(fr)ph.appendChild(fr); m.parentNode.insertBefore(ph,m.nextSibling)}
       // phones: the search opens from the magnifier
       if(n&&!n.classList.contains("nosearch")){var sb=document.createElement("button"); sb.type="button"; sb.className="sbtn"; sb.setAttribute("aria-label","Search"); sb.setAttribute("aria-expanded","false"); sb.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>'; h.appendChild(sb);
         sb.addEventListener("click",function(){var on=n.classList.toggle("open"); sb.setAttribute("aria-expanded",on); if(on)n.querySelector("input").focus()})}
-      if(document.body.classList.contains("over")){var sol=function(){m.classList.toggle("solid",window.scrollY>40||!!(n&&n.classList.contains("open")))}; window.addEventListener("scroll",sol,{passive:true}); h.addEventListener("click",function(){setTimeout(sol,0)}); sol()}
       // 0 when the masthead isn't pinned (short screens, see mu.css), so sticky pills and anchors don't leave a gap for it
       function set(){document.documentElement.style.setProperty("--mast",(getComputedStyle(m).position==="sticky"?m.offsetHeight:0)+"px")} set(); if(window.ResizeObserver)new ResizeObserver(set).observe(m); window.addEventListener("resize",set,{passive:true})})();
     var old=document.querySelector("nav.mutabs"); if(old)old.remove();

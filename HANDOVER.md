@@ -1,4 +1,4 @@
-# manutd.wiki — handover for a new chat (updated 27 Dec 2026)
+# manutd.wiki — handover for a new chat (updated 30 Dec 2026)
 
 Paste this as the first message of a new conversation, with the GitHub repo
 `richardmcallister-personal/SITE1` attached. Read `CLAUDE.md` in the repo first; it
@@ -11,9 +11,9 @@ Design direction A from the Dec 2026 mockups (Taste Skill, then checked with Imp
 dev.manutd.wiki. **Not on `main`**; Richard decides. So `main` and `redesign` differ in design until then.
 
 - Home, Season and Archive are rebuilt as full-width pages (`body.fl`, bands are `.sec`). Every other page keeps its
-  cards and takes the night-blue masthead, title band (`.pagehead`, built by `MU.nav`), type and footer.
-- The layer is the "Floodlights" block at the end of `mu.css`. Tokens `--night --mist --steel --cond --px --gap`.
-  Fonts: Archivo, self-hosted in `assets/fonts/` (OFL). Red is for United's goals and the one main action.
+  cards and takes the red masthead, title band (`.pagehead`, built by `MU.nav`), type and footer.
+- The layer is the "Floodlights" block at the end of `mu.css`. Tokens `--mastbg` (red), `--night` (black) `--mist --steel --cond --px --gap`.
+  Fonts: Archivo, and Anton for the wordmark, self-hosted in `assets/fonts/` (OFL). Red is for United's goals and the one main action.
 - Navigation is five sections: Matches, Season, Players, Archive, Shirts. The rest is in the footer.
 - Home states: upcoming, live, just finished (6 h), no fixture. The season bars come from the fixtures feed.
 - `seats.json` (cheapest seat per home game) is written by `python3 tools/build_seats.py` from `AVAIL` in
