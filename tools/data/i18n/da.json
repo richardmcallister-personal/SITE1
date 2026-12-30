@@ -3890,5 +3890,21 @@
 "Old Trafford under floodlights at dusk, seen from the corner flag": "Old Trafford i projektørlys i skumringen, set fra hjørneflaget",
 "In {0} hours": "Om {0} timer",
 "In {0} hour": "Om {0} time",
-"In {0} min": "Om {0} min"
+"In {0} min": "Om {0} min",
+"won": "vundet",
+"drawn": "uafgjort",
+"lost": "tabt",
+"News": "Nyheder",
+"Squad numbers": "Trøjenumre",
+"Find a match": "Find en kamp",
+"Bookshelf": "Bogreol",
+"In this section": "I denne sektion",
+"Goalkeepers": "Målmænd",
+"Defenders": "Forsvarere",
+"Midfielders": "Midtbanespillere",
+"Forwards": "Angribere",
+"{0} game": "{0} kamp",
+"Show the stats table": "Vis statistiktabellen",
+"Show the list": "Vis listen",
+"The shirt": "Trøjen"
 }

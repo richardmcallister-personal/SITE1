@@ -68,9 +68,15 @@ table.mu td.name{white-space:nowrap} a.pl{color:var(--ink);text-decoration:none;
 .sqtabs-wrap{padding:6px} .sqtabs{display:flex;gap:4px}
 .sqtabs button{flex:1;min-height:44px;border:0;border-radius:12px;background:transparent;font:inherit;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer}
 .sqtabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+/* the squad by position: shirt number large, name, what they have done this season */
+.sqbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px} .sqbar h2{margin:0}
+.grp{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 24px;padding:26px 0 22px;border-top:1px solid var(--rule)} .grp:first-child{border-top:0;padding-top:12px} .grp h3{font-family:var(--cond);font-size:30px;font-weight:750;line-height:1;letter-spacing:-.01em;margin:8px 0 0;color:var(--ink)}
+.plist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 24px} .plist a{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 14px;align-items:center;min-height:64px;color:var(--ink);text-decoration:none}
+.plist i{font-family:var(--cond);font-style:normal;font-weight:750;font-size:44px;line-height:1;letter-spacing:-.02em;color:var(--red-ink);font-variant-numeric:tabular-nums} .plist b{display:block;font-size:17px;font-weight:650;line-height:1.25} .plist small:empty{display:none} .plist small{display:block;font-size:14px;line-height:1.4;color:var(--muted)} .plist a:hover b{text-decoration:underline;text-underline-offset:4px}
+.plist .isout i{opacity:.5}
+@media (max-width:899px){.grp{grid-template-columns:minmax(0,1fr)}} @media (max-width:640px){.plist li+li{border-top:1px solid var(--rule)}}
 /* squad table: name, apps, goals, assists by default on phones; the rest on request */
-.colsw{display:none}
-@media (max-width:640px){.colsw{display:block} #squad table.mu td.name{white-space:normal} #squad table.mu th,#squad table.mu td{padding-left:6px;padding-right:6px} #injuries table.mu td{white-space:normal} #squad table.mu .x{display:none} #squad.all table.mu .x{display:table-cell} #squad.all{overflow-x:auto}}
+@media (max-width:640px){#squad table.mu td.name{white-space:normal} #squad table.mu th,#squad table.mu td{padding-left:6px;padding-right:6px} #injuries table.mu td{white-space:normal} #squad table.mu .x{display:none} #squad.all table.mu .x{display:table-cell} #squad.all{overflow-x:auto}}
 /* pitch: tap a position to pick */
 .slot{position:relative} .slot select{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .slot button.tap{all:unset;cursor:pointer;display:block;width:100%;min-height:72px;border-radius:12px;padding:4px 0}
@@ -109,9 +115,8 @@ table.mu td.name{white-space:nowrap} a.pl{color:var(--ink);text-decoration:none;
 </div>
 
 <div class="sheet" role="tabpanel" id="p-squad" aria-labelledby="tab-squad">
-  <h2>Squad</h2>
+  <div class="sqbar"><h2>Squad</h2><button class="tlink" type="button" id="moreCols" aria-pressed="false" aria-controls="squad">Show the stats table</button></div>
   <p class="sub" id="squadNote" style="margin:0 0 8px"></p>
-  <div class="colsw"><button class="tlink" type="button" id="moreCols" aria-pressed="false">Show all columns</button></div>
   <div id="squad"></div>
   <div class="bio" id="bio"></div>
 </div>
@@ -188,6 +193,13 @@ table.mu td.name{white-space:nowrap} a.pl{color:var(--ink);text-decoration:none;
   function renderSquad(){
     var order={Goalkeeper:0,Defender:1,Midfielder:2,Attacker:3};
     var rows=squad.slice().sort(function(a,b){return order[a.position]-order[b.position]||(a.number||99)-(b.number||99)});
+    var href=function(p){return '/manutd/player/?'+(p.wiki?'p='+encodeURIComponent(p.wiki):'q='+encodeURIComponent(p.name))};
+    if(!$("squad").classList.contains("all")){
+      $("squad").innerHTML=[["Goalkeeper","Goalkeepers"],["Defender","Defenders"],["Midfielder","Midfielders"],["Attacker","Forwards"]].map(function(g){var L=rows.filter(function(p){return p.position===g[0]}); if(!L.length)return "";
+        return '<section class="grp"><h3>'+g[1]+'</h3><ul class="plist">'+L.map(function(p){var s=stats[p.id], o=out[p.id], line=[];
+          if(o)line.push('<span class="out">'+(/questionable|doubt/i.test(o.type)?"Doubtful":"Out")+'</span>');
+          if(s&&s.apps!=null){line.push('<span>'+s.apps+(s.apps===1?" game":" games")+'</span>'); if(s.goals)line.push('<span>'+s.goals+(s.goals===1?" goal":" goals")+'</span>'); if(s.assists)line.push('<span>'+s.assists+(s.assists===1?" assist":" assists")+'</span>')}
+          return '<li'+(o?' class="isout"':'')+'><a href="'+href(p)+'"><i>'+(p.number||"–")+'</i><span><b translate="no">'+MU.esc(p.name)+'</b><small>'+line.join(", ")+'</small></span></a></li>'}).join("")+'</ul></section>'}).join(""); return}
     $("squad").innerHTML='<table class="mu"><thead><tr><th class="x">#</th><th>Player</th><th class="x">Pos</th><th class="x">Age</th><th class="n">Apps</th><th class="n">Goals</th><th class="n">Assists</th><th class="n x">Min</th><th class="n x">Rating</th></tr></thead><tbody>'+
       rows.map(function(p){var s=stats[p.id]||{}; return '<tr'+(out[p.id]?' class="isout"':'')+'><td class="x">'+(p.number||"")+'</td><td class="name">'+(p.photo?'<img class="face sm" src="'+p.photo+'" alt="" onerror="this.onerror=null;this.src=\''+(p.wikiPhoto||'/manutd/assets/devil.png')+'\'">':'')+MU.flag(p.nationality)+'<a class="pl" href="/manutd/player/?'+(p.wiki?'p='+encodeURIComponent(p.wiki):'q='+encodeURIComponent(p.name))+'">'+MU.esc(p.name)+'</a>'+(out[p.id]?' <span class="out">· out</span>':'')+'</td><td class="x">'+({Goalkeeper:"GK",Defender:"DEF",Midfielder:"MID",Attacker:"ATT"}[p.position]||p.position)+'</td><td class="x">'+(p.age||"")+'</td><td class="n">'+(s.apps==null?"":s.apps)+'</td><td class="n">'+(s.goals==null?"":s.goals)+'</td><td class="n">'+(s.assists==null?"":s.assists)+'</td><td class="n x">'+(s.minutes==null?"":s.minutes)+'</td><td class="n x">'+(s.rating?Number(s.rating).toFixed(2):"")+'</td></tr>'}).join("")+'</tbody></table>';
   }
@@ -261,7 +273,7 @@ table.mu td.name{white-space:nowrap} a.pl{color:var(--ink);text-decoration:none;
   document.querySelectorAll(".sqtabs [role=tab]").forEach(function(b,k,all){b.addEventListener("click",function(){showTab(b.dataset.t,true)});
     b.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0; if(!d)return; var n=all[(k+d+all.length)%all.length]; n.focus(); showTab(n.dataset.t,true)})});
   showTab(location.hash.slice(1)); window.addEventListener("hashchange",function(){showTab(location.hash.slice(1))});
-  $("moreCols").addEventListener("click",function(){var on=$("squad").classList.toggle("all"); this.setAttribute("aria-pressed",on); this.textContent=on?"Fewer columns":"Show all columns"});
+  $("moreCols").addEventListener("click",function(){var on=$("squad").classList.toggle("all"); this.setAttribute("aria-pressed",on); this.textContent=on?"Show the list":"Show the stats table"; renderSquad()});
   // ---- pick a player: tap a position, search the squad (availability shown), back to the same formation
   var PK={};
   function openPicker(slot,i){var d=$("pickDlg"); PK={slot:slot,i:i}; $("pickTitle").innerHTML='Pick a player <span class="pp" translate="no">'+slot._pos+'</span>'; $("pickQ").value=""; fillPicker("");

@@ -3890,5 +3890,21 @@
 "Old Trafford under floodlights at dusk, seen from the corner flag": "Old Trafford unter Flutlicht in der Dämmerung, von der Eckfahne aus",
 "In {0} hours": "In {0} Stunden",
 "In {0} hour": "In {0} Stunde",
-"In {0} min": "In {0} Min."
+"In {0} min": "In {0} Min.",
+"won": "gewonnen",
+"drawn": "unentschieden",
+"lost": "verloren",
+"News": "Nachrichten",
+"Squad numbers": "Rückennummern",
+"Find a match": "Spiel finden",
+"Bookshelf": "Bücherregal",
+"In this section": "In diesem Bereich",
+"Goalkeepers": "Torhüter",
+"Defenders": "Abwehr",
+"Midfielders": "Mittelfeld",
+"Forwards": "Sturm",
+"{0} game": "{0} Spiel",
+"Show the stats table": "Statistiktabelle anzeigen",
+"Show the list": "Liste anzeigen",
+"The shirt": "Das Trikot"
 }

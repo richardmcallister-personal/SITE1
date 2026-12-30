@@ -3890,5 +3890,21 @@
 "Old Trafford under floodlights at dusk, seen from the corner flag": "Old Trafford i strålkastarljus i skymningen, sett från hörnflaggan",
 "In {0} hours": "Om {0} timmar",
 "In {0} hour": "Om {0} timme",
-"In {0} min": "Om {0} min"
+"In {0} min": "Om {0} min",
+"won": "vunna",
+"drawn": "oavgjorda",
+"lost": "förlorade",
+"News": "Nyheter",
+"Squad numbers": "Tröjnummer",
+"Find a match": "Hitta en match",
+"Bookshelf": "Bokhylla",
+"In this section": "I den här avdelningen",
+"Goalkeepers": "Målvakter",
+"Defenders": "Försvarare",
+"Midfielders": "Mittfältare",
+"Forwards": "Anfallare",
+"{0} game": "{0} match",
+"Show the stats table": "Visa statistiktabellen",
+"Show the list": "Visa listan",
+"The shirt": "Tröjan"
 }

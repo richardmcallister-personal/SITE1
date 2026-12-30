@@ -3890,5 +3890,21 @@
 "Old Trafford under floodlights at dusk, seen from the corner flag": "Old Trafford faoi thuilsoilse le clapsholas, ó bhratach an chúinne",
 "In {0} hours": "I gceann {0} uair",
 "In {0} hour": "I gceann {0} uair",
-"In {0} min": "I gceann {0} nóim"
+"In {0} min": "I gceann {0} nóim",
+"won": "buaite",
+"drawn": "cothrom",
+"lost": "caillte",
+"News": "Nuacht",
+"Squad numbers": "Uimhreacha na foirne",
+"Find a match": "Aimsigh cluiche",
+"Bookshelf": "Seilf leabhar",
+"In this section": "Sa rannán seo",
+"Goalkeepers": "Cúl báirí",
+"Defenders": "Cosantóirí",
+"Midfielders": "Lár páirce",
+"Forwards": "Tosaithe",
+"{0} game": "{0} chluiche",
+"Show the stats table": "Taispeáin an tábla staitisticí",
+"Show the list": "Taispeáin an liosta",
+"The shirt": "An geansaí"
 }

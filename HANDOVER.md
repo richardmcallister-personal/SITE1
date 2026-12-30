@@ -12,6 +12,14 @@ dev.manutd.wiki. **Not on `main`**; Richard decides. So `main` and `redesign` di
 
 - Home, Season and Archive are rebuilt as full-width pages (`body.fl`, bands are `.sec`). Every other page keeps its
   cards and takes the red masthead, title band (`.pagehead`, built by `MU.nav`), type and footer.
+- 30 Dec 2026, Richard approved bringing the useful parts of live back ("go with your suggestions on dev"): homepage photo about a third
+  shorter; crests, head-to-head bar and both teams' form in the next-match band (`.vs`); latest result and table straight after it;
+  Squad listed by position with big shirt numbers (`renderSquad`, the stats table is behind a button); footer cut to official links,
+  sister sites and small print; Ask moved from a floating button into the masthead (`.askbtn`).
+- Section links: `SUB` in mu.js is the one list. It draws the row under the masthead (`.subnav`) and decides which section is lit from the
+  address, before the name passed to `MU.nav`. The row scrolls away with the page. `body.hassub` on Home and Archive holds its 44px before the
+  script runs. A new page that isn't in a row or the footer is only reachable by search, so add it to `SUB`.
+- `#matchSheet.up` and the other reserved heights in index.html must be re-measured when the homepage bands change.
 - The layer is the "Floodlights" block at the end of `mu.css`. Tokens `--mastbg` (red), `--night` (black) `--mist --steel --cond --px --gap`.
   Fonts: Archivo, and Anton for the wordmark, self-hosted in `assets/fonts/` (OFL). Red is for United's goals and the one main action.
 - Navigation is five sections: Matches, Season, Players, Archive, Shirts. The rest is in the footer.

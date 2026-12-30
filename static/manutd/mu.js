@@ -3,6 +3,11 @@ window.MU=(function(){
   var TEAM=33;
   // five sections; "own" = the page names (MU.nav's argument) that light each one
   var NAV=[["/manutd/","Matches",["Hub","Trips"]],["/manutd/season/","Season",["Season"]],["/manutd/squad/","Players",["Squad","Academy"]],["/manutd/history/","Archive",["History","Highlights"]],["/manutd/kits/","Shirts",["Shirts"]]];
+  // the row of links under the masthead, one list a section (Season has tabs of its own); second item = other addresses that light the link
+  var SUB=[[["/manutd/news/","News"],["/manutd/trips/","Plan a trip"],["/manutd/grounds/","Ground guides"],["/manutd/highlights/","Highlights"]],[],
+    [["/manutd/squad/","Squad"],["/manutd/youth/","Academy and loans"],["/manutd/numbers/","Squad numbers"],["/manutd/where/","Where did they go?"]],
+    [["/manutd/history/seasons/","Seasons",["/manutd/history/season/"]],["/manutd/history/records/","Records"],["/manutd/rivalry/","Rivalries"],["/manutd/comebacks/","Comebacks"],["/manutd/find/","Find a match"]],
+    [["/manutd/kits/","Shirt museum"],["/manutd/shelf/","Bookshelf"]]];
   // everyday short names, for headlines
   var SHORTN={"Manchester United":"United","Manchester City":"City","Nottingham Forest":"Forest","Crystal Palace":"Palace","Wolverhampton Wanderers":"Wolves","West Ham United":"West Ham","Tottenham Hotspur":"Tottenham","Brighton & Hove Albion":"Brighton","Newcastle United":"Newcastle","Leeds United":"Leeds","Ipswich Town":"Ipswich","Hull City":"Hull","Coventry City":"Coventry","Leicester City":"Leicester","AFC Bournemouth":"Bournemouth","Bayern München":"Bayern","Paris Saint Germain":"PSG"};
   function short(n){return SHORTN[n]||n}
@@ -22,19 +27,14 @@ window.MU=(function(){
   function themeSwitch(){var f=document.querySelector("footer.mu"); if(!f||f.querySelector(".themesw"))return; var cur="auto"; try{cur=localStorage.getItem("mu:theme")||"auto"}catch(e){}
     var d=document.createElement("span"); d.className="themesw"; d.setAttribute("role","group"); d.setAttribute("aria-label","Appearance"); d.innerHTML=["auto","light","dark"].map(function(m){return '<button type="button" data-m="'+m+'" aria-pressed="'+(m===cur)+'">'+m+'</button>'}).join("");
     d.addEventListener("click",function(e){var b=e.target.closest("button"); if(b)theme(b.dataset.m)}); f.appendChild(document.createTextNode(" Appearance:")); f.appendChild(d)}
-  // Site footer: who we are, the main sections, official links and Richard's other sites; the page's own source note,
+  // Site footer: who we are, official links and Richard's other sites; the page's own source note,
   // appearance, language and cookie controls follow underneath as before.
   function siteFooter(){var f=document.querySelector("footer.mu"); if(!f||f.querySelector(".sitefoot"))return;
     function col(h,links){return '<div class="fcol"><h2>'+h+'</h2><ul>'+links.map(function(l){return '<li><a href="'+l[0]+'"'+(/^https?:/.test(l[0])?' target="_blank" rel="noopener"':'')+'>'+l[1]+'</a></li>'}).join("")+'</ul></div>'}
-    var cal=calFeed("").webcal;
     var sis=[["https://irelandfootball.wiki/","Ireland Football","irelandfootball.wiki","irelandfootball"],["https://irelandrugby.wiki/","Ireland Rugby","irelandrugby.wiki","irelandrugby"],["https://limerickhurling.wiki/","Limerick Hurling","limerickhurling.wiki","limerickhurling"],["https://footballclub.wiki/","Football Club Wiki","footballclub.wiki","footballclub"]];
     var d=document.createElement("div"); d.className="sitefoot";
     d.innerHTML='<div class="fbrand"><a class="fname" href="/manutd/"><img src="/manutd/assets/crest-44.webp" alt="" width="36" height="36"><span translate="no">Manchester United</span></a><p class="fdata">Data: API-Football, Wikipedia (CC BY-SA), Wikimedia Commons.</p></div>'+
-      '<div class="fcols" id="more">'+col("Matches",[["/manutd/news/","News briefing"],["/manutd/season/","Season and fixtures"],["/manutd/trips/","Plan a trip"],["/manutd/grounds/","Away ground guides"],[cal,"Fixtures in your calendar"]])+
-      col("Players",[["/manutd/squad/","Squad and availability"],["/manutd/youth/","Academy and loans"],["/manutd/numbers/","Who wore this number?"],["/manutd/where/","Where did they go?"]])+
-      col("Archive",[["/manutd/history/seasons/","Every season"],["/manutd/find/","Find that match"],["/manutd/rivalry/","Rivalries"],["/manutd/comebacks/","Comeback collection"],["/manutd/highlights/","Match highlights"],["/manutd/ask/","Ask the archive"]])+
-      col("Shirts and shelf",[["/manutd/kits/","Shirt museum"],["/manutd/shelf/","Bookshelf and watchlist"]])+
-      col("Official",[["https://www.manutd.com/","manutd.com"],["https://tickets.manutd.com/","Tickets"],["/manutd/links/","More links"],["/manutd/accessibility/","Accessibility"]])+'</div>'+
+      '<div class="fcols" id="more">'+col("Official",[["https://www.manutd.com/","manutd.com"],["https://tickets.manutd.com/","Tickets"],["/manutd/links/","More links"],["/manutd/accessibility/","Accessibility"]])+'</div>'+
       '<div class="fsis"><h2>Other sites</h2><ul>'+sis.map(function(x){return '<li><a href="'+x[0]+'" target="_blank" rel="noopener"><img src="/manutd/assets/sites/'+x[3]+'.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span><b translate="no">'+x[1]+'</b><small translate="no">'+x[2]+'</small></span></a></li>'}).join("")+'</ul></div>';
     f.insertBefore(d,f.firstChild); f.classList.add("big")}
   document.addEventListener("DOMContentLoaded",siteFooter);
@@ -54,17 +54,22 @@ window.MU=(function(){
     var el=document.querySelector("nav.munav"); if(!el)return;
     document.querySelectorAll("header.mu h1 br").forEach(function(br){br.replaceWith(" ")});   // the wordmark sits on one line now
     var HERE=location.pathname.replace(/^(?!\/manutd\/)\//,"/manutd/");
-    el.innerHTML=NAV.map(function(n){return '<a href="'+n[0]+'"'+(n[2].indexOf(active)>=0?' aria-current="'+(HERE===n[0]?"page":"true")+'"':'')+'>'+n[1]+'</a>'}).join("")+'<form class="musearch" role="search" action="/manutd/search/"><input type="search" name="q" placeholder="Search players, matches, shirts…" aria-label="Search the site" autocomplete="off"><div class="hits" hidden></div></form>';
+    // where we are: a page in one of the link rows belongs to that section, whatever name it passed
+    var sec=-1, at=function(l){return HERE.indexOf(l[0])===0||(l[2]||[]).some(function(u){return HERE.indexOf(u)===0})};
+    SUB.forEach(function(L,i){if(L.some(at))sec=i}); if(sec<0)NAV.forEach(function(n,i){if(n[2].indexOf(active)>=0)sec=i});
+    el.innerHTML=NAV.map(function(n,i){return '<a href="'+n[0]+'"'+(i===sec?' aria-current="'+(HERE===n[0]?"page":"true")+'"':'')+'>'+n[1]+'</a>'}).join("")+'<form class="musearch" role="search" action="/manutd/search/"><input type="search" name="q" placeholder="Search" aria-label="Search the site" autocomplete="off"><div class="hits" hidden></div></form>';
     searchBox(el.querySelector(".musearch"));
     // phone tab bar: the same five sections, the current one lit
     var ICON=['<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>','<path d="M4 6h16M4 12h16M4 18h10"/>','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','<path d="M8 4 4 7l2 4 2-1v10h8V10l2 1 2-4-4-3a4 4 0 0 1-8 0Z"/>'];
     // sticky masthead: the red header and section bar travel together; --mast tells sticky tabs and anchors how tall it is
     (function(){var h=document.querySelector("header.mu"), n=document.querySelector("nav.munav"); if(!h||h.parentNode.classList.contains("mast"))return;
-      var m=document.createElement("div"); m.className="mast"; h.parentNode.insertBefore(m,h); m.appendChild(h); if(n)m.appendChild(n);
+      var m=document.createElement("div"); m.className="mast"; h.parentNode.insertBefore(m,h); m.appendChild(h); if(n)m.appendChild(n); askFab(m);
+      if(sec>=0&&SUB[sec].length){var sn=document.createElement("nav"); sn.className="subnav"; sn.setAttribute("aria-label","In this section"); sn.innerHTML='<div>'+SUB[sec].map(function(l){return '<a href="'+l[0]+'"'+(at(l)?' aria-current="'+(HERE===l[0]?"page":"true")+'"':'')+'>'+l[1]+'</a>'}).join("")+'</div>'; m.parentNode.insertBefore(sn,m.nextSibling);
+        var cur=sn.querySelector("[aria-current]"); if(cur)sn.firstChild.scrollLeft=cur.offsetLeft-20}
       // the wordmark; the page's own heading text moves into a title band under the masthead (the full-width pages have their own)
       var br=h.querySelector(".brand"), h1=br&&br.querySelector("h1"), fr=h.querySelector(".from");
       if(br&&!br.querySelector(".bname")){var w=document.createElement("span"); w.className="bname"; w.setAttribute("translate","no"); w.textContent="Manchester United"; br.appendChild(w)}
-      if(h1){var ph=document.createElement("div"); ph.className="pagehead"+(/\/(club|player|manager|rivalry|where|history\/(season|seasons|records|managers|opponents|timeline))\//.test(location.pathname)?" detail":""); h1.className="sr"; ph.appendChild(h1); if(fr)ph.appendChild(fr); m.parentNode.insertBefore(ph,m.nextSibling)}
+      if(h1){var ph=document.createElement("div"); ph.className="pagehead"+(/\/(club|player|manager|rivalry|where|history\/(season|seasons|records|managers|opponents|timeline))\//.test(location.pathname)?" detail":""); h1.className="sr"; ph.appendChild(h1); if(fr)ph.appendChild(fr); var sb0=m.parentNode.querySelector(".subnav")||m; sb0.parentNode.insertBefore(ph,sb0.nextSibling)}
       // phones: the search opens from the magnifier
       if(n&&!n.classList.contains("nosearch")){var sb=document.createElement("button"); sb.type="button"; sb.className="sbtn"; sb.setAttribute("aria-label","Search"); sb.setAttribute("aria-expanded","false"); sb.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>'; h.appendChild(sb);
         sb.addEventListener("click",function(){var on=n.classList.toggle("open"); sb.setAttribute("aria-expanded",on); if(on)n.querySelector("input").focus()})}
@@ -72,7 +77,7 @@ window.MU=(function(){
       function set(){document.documentElement.style.setProperty("--mast",(getComputedStyle(m).position==="sticky"?m.offsetHeight:0)+"px")} set(); if(window.ResizeObserver)new ResizeObserver(set).observe(m); window.addEventListener("resize",set,{passive:true})})();
     var old=document.querySelector("nav.mutabs"); if(old)old.remove();
     var t=document.createElement("nav"); t.className="mutabs"; t.setAttribute("aria-label","Sections");
-    t.innerHTML=NAV.map(function(x,i){return '<a href="'+x[0]+'"'+(x[2].indexOf(active)>=0?' aria-current="'+(HERE===x[0]?"page":"true")+'"':'')+'><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+ICON[i]+'</svg>'+x[1]+'</a>'}).join("");
+    t.innerHTML=NAV.map(function(x,i){return '<a href="'+x[0]+'"'+(i===sec?' aria-current="'+(HERE===x[0]?"page":"true")+'"':'')+'><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+ICON[i]+'</svg>'+x[1]+'</a>'}).join("");
     document.body.appendChild(t);
   }
   // ---- Site search: /manutd/search.json is [title, kind, url, subtitle, aliases]; loaded on first keystroke, matched client-side.
@@ -258,19 +263,19 @@ window.MU=(function(){
     return '<img class="'+(cls||"photo")+'" src="'+(ws.length?at(ws[0]):t)+'"'+(ss?' srcset="'+ss+'" sizes="220px"':'')+' width="'+W+'" height="'+H+'" fetchpriority="high" decoding="async"'+(ss?' onerror="if(this.srcset){this.removeAttribute(\'srcset\');this.src=\''+(ws.length?at(ws[0]):t)+'\'}"':'')+' alt="'+esc(alt||"")+'">'}
   // Ask the archive: POST the question to the Worker, render the answer with the pages it drew on.
   function ask(q){return fetch("/manutd/ask",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({q:q,lang:window.MU_LANG||"en"})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||("HTTP "+r.status)); return j})})}
-  // Floating "Ask" on every page (not on /ask/ itself): opens a sheet with the question box; Escape or the backdrop closes it.
-  function askFab(){if(/\/ask\/?$/.test(location.pathname.replace(/^\/manutd/,"")))return; if(document.getElementById("askFab"))return;
+  // "Ask" on every page (not on /ask/ itself), in the masthead, or floating on a page without one: opens a sheet with the question box; Escape or the backdrop closes it.
+  function askFab(mast){if(/\/ask\/?$/.test(location.pathname.replace(/^\/manutd/,"")))return; if(document.getElementById("askFab"))return;
     // hide the Ask button while typing, so it never sits on top of the on-screen keyboard or a search box
     document.addEventListener("focusin",function(e){if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&e.target.type!=="checkbox"&&e.target.type!=="radio")document.body.classList.add("kbd")});
     document.addEventListener("focusout",function(){setTimeout(function(){var a=document.activeElement; if(!a||!/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))document.body.classList.remove("kbd")},50)});
-    var b=document.createElement("button"); b.type="button"; b.id="askFab"; b.className="askfab"; b.setAttribute("aria-haspopup","dialog"); b.innerHTML='<img src="/manutd/assets/crest-44.webp" srcset="/manutd/assets/crest-88.webp 2x, /manutd/assets/crest-132.webp 3x" alt="" width="22" height="22" decoding="async"><span>Ask</span>'; document.body.appendChild(b);
+    var b=document.createElement("button"); b.type="button"; b.id="askFab"; b.className=mast?"askbtn":"askfab"; b.setAttribute("aria-haspopup","dialog"); b.innerHTML='<img src="/manutd/assets/crest-44.webp" srcset="/manutd/assets/crest-88.webp 2x, /manutd/assets/crest-132.webp 3x" alt="" width="22" height="22" decoding="async"><span>Ask</span>'; if(mast)b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16v13h-8l-5 4v-4H4Z"/><path d="M9.8 8.6a2.3 2.3 0 1 1 3.3 2.1c-.8.4-1.1.8-1.1 1.5M12 14.3v.1"/></svg><span>Ask</span>'; (mast||document.body).appendChild(b);
     var m=null, last=null;
     function open(){if(!m){m=document.createElement("div"); m.id="askModal"; m.className="askmodal"; m.innerHTML='<div class="askbd"></div><div class="asksheet" role="dialog" aria-modal="true" aria-labelledby="askTitle"><div class="askhd"><img class="askcrest" src="/manutd/assets/crest-88.webp" srcset="/manutd/assets/crest-132.webp 1.5x" alt="" width="40" height="41" decoding="async"><div class="asktt"><h2 id="askTitle">Ask the archive</h2><small>Manchester United · manutd.wiki</small></div><button type="button" class="askx" aria-label="Close">×</button></div><p class="sub" style="margin:0 0 10px">A question about United, answered from this site\'s data — players, seasons, opponents, managers, records, this season.</p><div id="askModalBox"></div><p class="sub" style="margin:12px 0 0"><a href="/manutd/ask/">Full page →</a></p></div>'; document.body.appendChild(m);
         askBox(m.querySelector("#askModalBox"),{examples:4}); m.querySelector(".askbd").addEventListener("click",close); m.querySelector(".askx").addEventListener("click",close); m.addEventListener("keydown",function(e){if(e.key==="Escape")close()})}
       last=document.activeElement; m.classList.add("on"); document.body.classList.add("askopen"); setTimeout(function(){var i=m.querySelector("input"); if(i)i.focus()},50); try{if(window.gtag)gtag("event","ask_open")}catch(e){}}
     function close(){if(!m)return; if(window.speechSynthesis)speechSynthesis.cancel(); m.classList.remove("on"); document.body.classList.remove("askopen"); if(last&&last.focus)last.focus()}
     b.addEventListener("click",open); document.addEventListener("keydown",function(e){if(e.key==="?"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault(); open()}})}
-  document.addEventListener("DOMContentLoaded",askFab);
+  document.addEventListener("DOMContentLoaded",function(){askFab()});
   var SPEECH_LANG={en:"en-GB",ga:"ga-IE",es:"es-ES",fr:"fr-FR",de:"de-DE",sv:"sv-SE",da:"da-DK"};
   var MIC='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
   var SPK='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';

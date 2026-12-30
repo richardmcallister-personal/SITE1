@@ -330,7 +330,7 @@ h3{font-size:16px}
 .btn.ghost:hover,.btn.alt:hover,.btn.sec:hover{box-shadow:inset 0 0 0 1.5px var(--ink);filter:none}
 .tlink{font-weight:600;color:var(--red-ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px} .tlink:hover{text-decoration:underline}
 /* Ask: above the tab bar, out of the way of the keyboard and of the last actions on the page */
-body{padding-bottom:84px} body.kbd .askfab{display:none}
+@media (max-width:640px){body{padding-bottom:84px}} body.kbd .askfab{display:none}
 @media (max-width:640px){body{padding-bottom:150px}}
 @media (max-width:640px){nav.munav>a{display:none}}
 button.tlink{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--red-ink);cursor:pointer}
@@ -493,14 +493,22 @@ nav.munav>a{font-size:16px;font-weight:600;padding:10px 12px;border-radius:6px} 
 nav.munav>a[aria-current]{background:transparent;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
 .mast nav.munav .musearch{flex:0 1 250px;min-width:120px;max-width:250px;margin:0 0 0 10px} .mast nav.munav .hits{left:auto;right:0;width:360px;max-width:calc(100vw - 32px)}
 .sbtn{display:none}
-@media (min-width:641px) and (max-width:960px){.mast{gap:0 10px} .bname{font-size:21px} .mast nav.munav{gap:0} nav.munav>a{font-size:15px;padding:10px 8px} .mast nav.munav .musearch{flex:0 1 150px;min-width:90px}}
+/* Ask sits in the masthead, so it never covers the page */
+.askbtn{flex:0 0 auto;min-height:44px;padding:0 16px;margin-left:-12px;border:0;border-radius:6px;background:transparent;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75);color:#fff;font:inherit;font-size:16px;font-weight:650;cursor:pointer} .askbtn:hover{background:#fff;color:var(--mastbg)} .askbtn svg{display:none}
+/* the section's own links, one slim row under the masthead; it scrolls away with the page, and sideways on phones */
+.subnav{background:var(--mastbg);box-shadow:0 0 0 100vmax var(--mastbg);clip-path:inset(0 -100vmax)}
+.subnav>div{position:relative;display:flex;gap:0 28px;height:44px;box-sizing:border-box;border-top:1px solid rgba(255,255,255,.35);overflow-x:auto;scrollbar-width:none} .subnav>div::-webkit-scrollbar{display:none}
+.subnav a{flex:0 0 auto;display:inline-flex;align-items:center;color:#fff;font-size:15px;font-weight:550;text-decoration:none;white-space:nowrap} .subnav a:hover{text-decoration:underline;text-underline-offset:6px} .subnav a[aria-current]{font-weight:750;box-shadow:inset 0 -3px 0 #fff} .subnav a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+@media (max-width:640px){.subnav>div{gap:0 22px;margin-right:calc(-1*var(--edge,16px));padding-right:16px}}
+@media (min-width:641px) and (max-width:960px){.mast{gap:0 10px} .askbtn{margin:0;padding:0 12px;font-size:15px} .bname{font-size:21px} .mast nav.munav{gap:0} nav.munav>a{font-size:15px;padding:10px 8px} .mast nav.munav .musearch{flex:0 1 150px;min-width:90px}}
 @media (max-width:640px){
-  .mast header.mu{flex:1 1 100%;padding:8px 0;flex-wrap:nowrap} .mast .brand img{width:34px}
-  .sbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:transparent;color:#fff;cursor:pointer;margin-right:-10px} .sbtn svg{width:24px;height:24px}
+  .mast{gap:0 2px} .bname{font-size:clamp(21px,6.6vw,26px)} .askbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 -10px 0 0;padding:0;box-shadow:none} .askbtn:hover{background:transparent;color:#fff} .askbtn svg{display:block;width:25px;height:25px} .askbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .mast nav.munav{order:1}
+  .mast header.mu{flex:1 1 0;min-width:0;padding:8px 0;flex-wrap:nowrap} .mast .brand img{width:34px}
+  .sbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:transparent;color:#fff;cursor:pointer} .sbtn svg{width:24px;height:24px}
   .mast nav.munav{display:none;flex:1 1 100%;min-height:0;padding:0 0 10px} .mast nav.munav.open{display:flex} .mast nav.munav .musearch{flex:1 1 100%;max-width:none;margin:0} .mast nav.munav .hits{left:0;width:auto}
 }
 /* page title band on the inner pages (built by MU.nav from the page's own header text) */
-.pagehead{position:relative;padding:clamp(20px,3vw,40px) 0 clamp(24px,3.4vw,44px);margin-bottom:20px}
+.pagehead{position:relative;padding:clamp(16px,1.9vw,26px) 0 clamp(20px,2.2vw,30px);margin-bottom:20px}
 .pagehead::before{content:"";position:absolute;z-index:-1;top:-1px;bottom:0;left:-100vmax;right:-100vmax;background:var(--mastbg)}
 .wrap{position:relative;z-index:0}
 .pagehead .from{display:block;text-align:left;font-family:var(--cond);font-weight:750;font-size:clamp(38px,5vw,64px);line-height:1;letter-spacing:-.015em;color:#fff;text-wrap:balance}
@@ -518,9 +526,11 @@ p{text-wrap:pretty}
 .askfab{background:var(--night);color:#fff;border-radius:8px;box-shadow:0 0 0 1px var(--night-rule)}
 /* footer */
 .sitefoot h2{font-family:var(--body);font-size:16px;font-weight:700;letter-spacing:0;text-transform:none} .sitefoot li a{font-size:15px;min-height:36px} .fbrand .fname span{font-family:Anton,"Arial Narrow",Impact,sans-serif;text-transform:uppercase}
-.fcols{grid-template-columns:repeat(5,minmax(0,1fr))}
-@media (max-width:1099px){.fcols{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}}
-@media (max-width:640px){.fsis{order:4} .fcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))} .sitefoot li a{min-height:44px}}
+/* short: the section links live under the masthead, so only official links and the sister sites are left here */
+.sitefoot{grid-template-columns:minmax(0,1fr) auto auto;gap:24px clamp(32px,6vw,96px)} .fcols{display:block} .sitefoot ul{display:grid;grid-template-columns:auto auto;gap:0 32px} .sitefoot h2{margin-bottom:6px}
+.fsis li a{min-height:44px;padding:2px 0} .fsis img{width:28px;height:28px;border-radius:6px} .fsis small{display:none} .fsis b{font-size:15px}
+@media (max-width:1099px){.sitefoot{grid-template-columns:auto auto;justify-content:space-between} .fbrand{grid-column:1/-1} .fcols{grid-column:auto;order:0}}
+@media (max-width:640px){.sitefoot{grid-template-columns:minmax(0,1fr);gap:18px} .fcols{display:block} .sitefoot ul{grid-template-columns:1fr 1fr;gap:0 16px} .sitefoot li a{min-height:44px} .fbrand .fdata{margin-top:6px}}
 
 /* ---- full-width pages (Hub, Season, Archive) ---- */
 body.fl{padding-left:0;padding-right:0;background:var(--paper);font-size:17px}
@@ -528,7 +538,8 @@ body.fl{padding-left:0;padding-right:0;background:var(--paper);font-size:17px}
 .btn[hidden],.prefs[hidden]{display:none}
 .fl .mast,.fl footer.mu.big{padding-left:max(var(--px),calc(50% - 664px),env(safe-area-inset-left,0px));padding-right:max(var(--px),calc(50% - 664px),env(safe-area-inset-right,0px))}
 /* before the script builds the masthead: hold its exact height, so the page doesn't jump when it does */
-.fl .wrap>nav.munav{display:none} .fl .wrap>header.mu{position:sticky;top:0;box-sizing:border-box;height:64px;padding:0 var(--px)}
+.fl .wrap>nav.munav{display:none} .fl.hassub .wrap>nav.munav{display:block;height:44px;padding:0;margin:0;min-height:0;background:var(--mastbg)}
+.fl .subnav{padding:0 max(var(--px),calc(50% - 664px));--edge:var(--px)} .fl .wrap>header.mu{position:sticky;top:0;box-sizing:border-box;height:64px;padding:0 var(--px)}
 .fl footer.mu.big{margin-top:0}
 /* the season header and its tabs carry the red down from the masthead */
 .fl .shead,.fl .pills{--night:var(--mastbg);--mist:#fff;--night-rule:rgba(255,255,255,.6)}
