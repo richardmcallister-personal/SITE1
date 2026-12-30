@@ -1,19 +1,19 @@
 {
 "comebacks": {
-"date": "2026-12-22",
-"note": "157 matches tagged; 928 classified"
+"date": "2026-12-29",
+"note": "157 matches tagged; 929 classified"
 },
 "clubs": {
-"date": "2026-12-22",
+"date": "2026-12-29",
 "note": "242 clubs"
 },
 "numbers": {
-"date": "2026-12-22",
+"date": "2026-12-29",
 "note": "34 seasons"
 },
 "fixtures": {
-"date": "2026-12-22",
-"note": "Checked against BBC Sport (Dec-Mar) and the club's ticket pages: no kick-off changes; 15 fixtures from 6 Feb stay provisional (February TV picks not yet published; club still lists them as date and KO not confirmed); added the FA Cup third-round ballot at Chelsea (closed 8am Mon 21 Dec); all 17 other ticket windows unchanged"
+"date": "2026-12-29",
+"note": "February TV picks published (BBC Sport + club ticket pages): Chelsea (H) Sat 6 Feb 15:00 → 17:30; Brighton (H) Wed 10 Feb 20:00 → Tue 9 Feb 20:15; Nottingham Forest (A) Sat 20 Feb 15:00 → Sun 21 Feb 16:30; Arsenal (H) Sat 27 Feb 15:00 → Sun 28 Feb 16:30; Fulham (H) 30 May 16:00 confirmed by the club; 10 fixtures from 3 Mar stay provisional (March–May picks not yet published); all 18 ticket windows unchanged, none added"
 },
 "trips": {
 "date": "2026-10-30",
@@ -28,67 +28,67 @@
 "note": "445 kits"
 },
 "onthisday": {
-"date": "2026-12-22",
-"note": "6105 matches across 315 days"
+"date": "2026-12-29",
+"note": "6106 matches across 315 days"
 },
 "grounds": {
 "date": "2026-10-30",
 "note": "17 grounds from the host clubs' own supporter pages"
 },
 "cups": {
-"date": "2026-12-22",
+"date": "2026-12-29",
 "note": "716 cup and European matches 1956–2025"
 },
 "managers": {
-"date": "2026-12-22",
-"note": "34 managers; 6105 matches assigned"
+"date": "2026-12-29",
+"note": "34 managers; 6106 matches assigned"
 },
 "records": {
-"date": "2026-12-22",
-"note": "6105 matches, 125 seasons"
+"date": "2026-12-29",
+"note": "6106 matches, 125 seasons"
 },
 "finals": {
-"date": "2026-12-22",
+"date": "2026-12-29",
 "note": "32 finals with line-ups"
 },
 "search": {
-"date": "2026-12-22",
+"date": "2026-12-29",
 "note": "1778 entries"
 },
 "pace": {
-"date": "2026-12-22",
+"date": "2026-12-29",
 "note": "126 seasons"
 },
 "scorers": {
-"date": "2026-12-22",
+"date": "2026-12-29",
 "note": "10152 goals by 540 players"
 },
 "players": {
-"date": "2026-12-22",
+"date": "2026-12-29",
 "note": "766 players"
 },
 "early": {
-"date": "2026-12-22",
+"date": "2026-12-29",
 "note": "Newton Heath 1886–92"
 },
 "timeline": {
-"date": "2026-12-22",
+"date": "2026-12-29",
 "note": "255 events"
 },
 "milestones": {
-"date": "2026-12-22",
-"note": "27 players, as of 2026-12-20"
+"date": "2026-12-29",
+"note": "27 players, as of 2026-12-27"
 },
 "find": {
-"date": "2026-12-22",
-"note": "6105 matches"
+"date": "2026-12-29",
+"note": "6106 matches"
 },
 "seats": {
 "date": "2026-12-16",
 "note": "13 fixtures read"
 },
 "departures": {
-"date": "2026-12-22",
-"note": "273 people, 257 with a next club, 138 with later honours"
+"date": "2026-12-29",
+"note": "273 people, 257 with a next club, 137 with later honours"
 }
 }
